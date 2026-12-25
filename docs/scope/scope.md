@@ -14,7 +14,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 1   | Stack & architecture          | Foundation | done        |
 | 2   | Coding standards & tooling    | Foundation | done        |
 | 3   | Movie catalogue data model    | Foundation | in-progress |
-| 4   | Design system & UI foundation | Foundation | in-progress |
+| 4   | Design system & UI foundation | Foundation | done        |
 | 5   | Catalogue loop & movie page   | Slice 1    | planned     |
 | 6   | Homepage                      | Slice 2    | planned     |
 | 7   | Categories                    | Slice 3    | planned     |
@@ -67,12 +67,12 @@ The visual language: dark cinematic theme per the spec (deep navy and black, ele
 **Done when:** `design.md` plus base components cover type, color, spacing, cards, and focus/keyboard states.
 
 - [x] Design it (spec): `/architect design system & UI foundation`
-- [ ] Build it: `/develop design system & UI foundation`
-  - [ ] Fonts, tokens, and base styles in `css/style.css` (AC-2, AC-3)
-  - [ ] `design.md` component contract in the Stitch folder (AC-1)
-  - [ ] Shared components and poster fallback in `css/components.css` (AC-4, AC-5, AC-6)
-  - [ ] Responsive rules, skip link targets, and verification pass (AC-5, AC-7, AC-8, AC-9)
-        spec [0004](../specs/0004-design-system-ui-foundation/index.md)
+- [x] Build it: `/develop design system & UI foundation`
+  - [x] Fonts, tokens, and base styles in `css/style.css` (AC-2, AC-3)
+  - [x] `design.md` component contract in the Stitch folder (AC-1)
+  - [x] Shared components and poster fallback in `css/components.css` (AC-4, AC-5, AC-6)
+  - [x] Responsive rules, skip link targets, and verification pass (AC-5, AC-7, AC-8, AC-9)
+        spec [0004](../specs/0004-design-system-ui-foundation/index.md) · code in `css/`, `assets/fonts/`, `assets/stitch_v_movies_platform_mockups/design.md`
 
 ## Slice 1: Catalogue loop & movie page
 

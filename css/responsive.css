@@ -1,1 +1,90 @@
-/* Responsive breakpoints. */
+/* Responsive rules: mobile first min-width breakpoints.
+   Breakpoint values mirror the --bp-* and --container-max tokens in
+   css/style.css; media queries cannot read custom properties, so the
+   pixel values are repeated here. Keep them in sync. */
+
+/* Page container: centered, capped at 1280px, page padding */
+.page {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-page);
+}
+
+/* Card grid: 2 columns below 768px, stepping up per breakpoint below */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+/* Type scale steps up at 768px (mobile values live in css/style.css) */
+@media (min-width: 768px) {
+  .type-display-lg {
+    font-size: 48px;
+    line-height: 54px;
+    letter-spacing: -0.5px;
+  }
+
+  .type-headline-lg {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.25px;
+  }
+
+  .type-headline-md {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+/* 480px: roomier navigation on larger phones */
+@media (min-width: 480px) {
+  .site-nav__list {
+    gap: var(--space-xl);
+  }
+}
+
+/* 768px: desktop page padding and 3 column card grid */
+@media (min-width: 768px) {
+  .site-nav,
+  .site-footer__inner,
+  .page {
+    padding-inline: var(--space-xl);
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 1024px: 4 column card grid */
+@media (min-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 1280px: 5 column card grid at the container maximum */
+@media (min-width: 1280px) {
+  .movie-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Reduced motion: no transitions, and the poster hover scale is removed
+   entirely rather than merely made instant */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .movie-card:hover .movie-card__poster-img,
+  .movie-card:focus-visible .movie-card__poster-img {
+    transform: none;
+  }
+}
