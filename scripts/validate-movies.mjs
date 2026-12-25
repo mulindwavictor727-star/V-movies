@@ -9,7 +9,7 @@
  * The repo root is resolved from this script's location, never the
  * working directory, so poster paths always resolve against the repo. */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,9 +17,9 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_CATALOGUE = join(REPO_ROOT, 'data', 'movies.json');
 const POSTERS_DIR = join(REPO_ROOT, 'assets', 'images', 'posters');
 
-const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
-const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*(?![\s\S])/;
+const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}(?![\s\S])/;
+const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})(?![\s\S])/;
 const MIN_YEAR = 1888;
 
 const GENRES = [
@@ -193,8 +193,18 @@ function validateEntry(entry) {
         errors.push(
           `poster must be "assets/images/posters/${slug}.<ext>" with extension jpg, jpeg, png, or webp`,
         );
-      } else if (!existsSync(join(REPO_ROOT, poster))) {
-        errors.push(`poster file "${poster}" does not exist`);
+      } else {
+        let posterStat;
+        try {
+          posterStat = statSync(join(REPO_ROOT, poster));
+        } catch {
+          posterStat = undefined;
+        }
+        if (!posterStat) {
+          errors.push(`poster file "${poster}" does not exist`);
+        } else if (!posterStat.isFile()) {
+          errors.push(`poster path "${poster}" is not a file`);
+        }
       }
     }
   }

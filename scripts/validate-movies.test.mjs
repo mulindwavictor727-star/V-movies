@@ -5,7 +5,13 @@
  * referenced file create it there and remove it afterwards. */
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,12 +23,23 @@ const POSTERS_DIR = join(REPO_ROOT, 'assets', 'images', 'posters');
 
 let fixtureDir;
 
-const VALID_POSTER = 'assets/images/posters/vitest-valid.jpg';
-const ORPHAN_POSTER = 'assets/images/posters/vitest-orphan.png';
+const RUN_ID = `${process.pid.toString(36)}-${Date.now().toString(36)}`;
+const SLUG = `vitest-valid-${RUN_ID}`;
+const VALID_POSTER = `assets/images/posters/${SLUG}.jpg`;
+const ORPHAN_POSTER = `assets/images/posters/vitest-orphan-${RUN_ID}.png`;
+const DIR_SLUG = `vitest-dir-${RUN_ID}`;
+const DIR_POSTER = `assets/images/posters/${DIR_SLUG}.jpg`;
+
+const createdPaths = [];
+
+function trackCreated(path) {
+  createdPaths.push(path);
+  return path;
+}
 
 function validEntry(overrides = {}) {
   return {
-    slug: 'vitest-valid',
+    slug: SLUG,
     title: 'Vitest Valid',
     originalTitle: 'Vitest Valid',
     description: 'A fixture entry that satisfies every schema rule.',
@@ -62,13 +79,22 @@ function validate(entries) {
 beforeAll(() => {
   fixtureDir = mkdtempSync(join(tmpdir(), 'vm-validate-'));
   mkdirSync(POSTERS_DIR, { recursive: true });
-  writeFileSync(join(POSTERS_DIR, 'vitest-valid.jpg'), '');
-  writeFileSync(join(POSTERS_DIR, 'vitest-orphan.png'), '');
+  writeFileSync(trackCreated(join(POSTERS_DIR, `${SLUG}.jpg`)), '', {
+    flag: 'wx',
+  });
+  mkdirSync(trackCreated(join(POSTERS_DIR, `${DIR_SLUG}.jpg`)), {
+    recursive: true,
+  });
+  const orphanName = ORPHAN_POSTER.split('/').pop();
+  writeFileSync(trackCreated(join(POSTERS_DIR, orphanName)), '', {
+    flag: 'wx',
+  });
 });
 
 afterAll(() => {
-  rmSync(join(POSTERS_DIR, 'vitest-valid.jpg'), { force: true });
-  rmSync(join(POSTERS_DIR, 'vitest-orphan.png'), { force: true });
+  for (const path of createdPaths) {
+    rmSync(path, { recursive: true, force: true });
+  }
   rmSync(fixtureDir, { recursive: true, force: true });
 });
 
@@ -177,6 +203,19 @@ describe('validate-movies', () => {
     );
   });
 
+  it('rejects youtubeId and dateAdded values with trailing line breaks', () => {
+    const result = validate([
+      validEntry({ youtubeId: 'dQw4w9WgXcQ\n', dateAdded: '2026-01-01\n' }),
+    ]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain(
+      'youtubeId must match the 11 character pattern',
+    );
+    expect(result.stdout).toContain(
+      'dateAdded must be an ISO calendar date YYYY-MM-DD',
+    );
+  });
+
   // covers: AC-7
   it('fails when poster is not derived from the slug or the file is missing', () => {
     const result = validate([
@@ -189,10 +228,20 @@ describe('validate-movies', () => {
     ]);
     expect(result.status).toBe(1);
     expect(result.stdout).toContain(
-      'poster must be "assets/images/posters/vitest-valid.<ext>"',
+      `poster must be "assets/images/posters/${SLUG}.<ext>"`,
     );
     expect(result.stdout).toContain(
       'poster file "assets/images/posters/missing-poster.jpg" does not exist',
+    );
+  });
+
+  it('fails when the poster path exists but is a directory', () => {
+    const result = validate([
+      validEntry({ slug: DIR_SLUG, poster: DIR_POSTER }),
+    ]);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain(
+      `poster path "${DIR_POSTER}" is not a file`,
     );
   });
 
@@ -227,7 +276,7 @@ describe('validate-movies', () => {
   });
 
   // covers: AC-8 (wiring contract; the commit blocking itself is a manual verify step)
-  it('is wired into package.json validate script and lint-staged globs', () => {
+  it('is wired into package.json validate script, lint-staged globs, and the pre-commit hook', () => {
     const pkg = JSON.parse(
       spawnSync('node', ['-p', 'JSON.stringify(require("./package.json"))'], {
         cwd: REPO_ROOT,
@@ -237,5 +286,8 @@ describe('validate-movies', () => {
     expect(pkg.scripts.validate).toContain('validate-movies.mjs');
     expect(pkg['lint-staged']['data/movies.json']).toBeDefined();
     expect(pkg['lint-staged']['assets/images/posters/**']).toBeDefined();
+
+    const hook = readFileSync(join(REPO_ROOT, '.husky', 'pre-commit'), 'utf8');
+    expect(hook).toContain('validate-movies.mjs');
   });
 });

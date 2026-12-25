@@ -10,7 +10,7 @@ Zero build vanilla static site: HTML5, CSS3, and ES module JavaScript. No framew
 
 ## Development
 
-Requires Node.js 18 or newer.
+Requires Node.js 22.22.1+, 24.x, or 26+ (Node 23 and 25 are not supported by the current vitest release).
 
 ```sh
 npm install
