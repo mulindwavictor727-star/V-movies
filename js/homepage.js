@@ -15,35 +15,23 @@ const ROW_LIMIT = 8;
 const HERO_GENRE_LIMIT = 3;
 
 /**
- * Builds the hero poster frame reusing the movie card poster classes.
- * @param {object} movie - The featured movie entry.
- * @param {string} title - Trimmed display title.
- * @returns {HTMLSpanElement} The poster frame element.
+ * Moves the hero details block to match the Stitch layout: inside the stage
+ * overlay on desktop, below the stage on mobile.
+ * @param {HTMLElement} stage - The hero stage element.
+ * @param {HTMLElement} overlay - The overlay content column inside the stage.
+ * @param {HTMLElement} details - The description and actions block.
  */
-function createHeroPoster(movie, title) {
-  const frame = document.createElement('span');
-  frame.className = 'movie-card__poster homepage-hero__poster';
-
-  const fallback = document.createElement('span');
-  fallback.className = 'movie-card__poster-fallback type-body-md';
-  fallback.textContent = title;
-  frame.append(fallback);
-
-  if (typeof movie.poster === 'string' && movie.poster) {
-    const img = document.createElement('img');
-    img.className = 'movie-card__poster-img';
-    img.src = movie.poster;
-    img.alt = title ? `${title} poster` : 'Movie poster';
-    img.width = 480;
-    img.height = 720;
-    img.decoding = 'async';
-    img.addEventListener('error', () => {
-      img.classList.add('movie-card__poster-img--hidden');
-    });
-    frame.append(img);
-  }
-
-  return frame;
+function placeHeroDetails(stage, overlay, details) {
+  const desktop = window.matchMedia('(min-width: 768px)');
+  const place = () => {
+    if (desktop.matches) {
+      overlay.append(details);
+    } else {
+      stage.insertAdjacentElement('afterend', details);
+    }
+  };
+  place();
+  desktop.addEventListener('change', place);
 }
 
 /**
@@ -75,9 +63,37 @@ function renderHero(movie) {
   const slug = typeof movie.slug === 'string' ? movie.slug : '';
   const href = `movie.html?slug=${encodeURIComponent(slug)}`;
 
-  const media = section.querySelector('.homepage-hero__media');
-  if (media) {
-    media.replaceChildren(createHeroPoster(movie, title));
+  const stage = section.querySelector('.homepage-hero__stage');
+  const overlay = section.querySelector('.homepage-hero__overlay');
+  const details = section.querySelector('.homepage-hero__details');
+  const fallback = stage?.querySelector('.homepage-hero__fallback');
+
+  stage?.querySelector('.homepage-hero__image')?.remove();
+  if (fallback) {
+    fallback.textContent = title;
+  }
+  if (stage && typeof movie.poster === 'string' && movie.poster) {
+    const img = document.createElement('img');
+    img.className = 'movie-card__poster-img homepage-hero__image';
+    img.src = movie.poster;
+    img.alt = title ? `${title} poster` : 'Movie poster';
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      img.classList.add('movie-card__poster-img--hidden');
+    });
+    stage.append(img);
+  }
+
+  if (stage && overlay && details) {
+    placeHeroDetails(stage, overlay, details);
+  }
+
+  const year = movie.year ? String(movie.year) : '';
+  const eyebrow = document.getElementById('hero-eyebrow');
+  if (eyebrow) {
+    eyebrow.textContent = year
+      ? `Featured Selection · ${year}`
+      : 'Featured Selection';
   }
 
   const titleEl = document.getElementById('hero-title');
@@ -85,12 +101,19 @@ function renderHero(movie) {
     titleEl.textContent = title;
   }
 
-  const meta = [movie.year ? String(movie.year) : '', heroGenresText(movie)]
-    .filter(Boolean)
-    .join(' · ');
+  const description =
+    typeof movie.description === 'string' ? movie.description.trim() : '';
+  const descriptionEl = document.getElementById('hero-description');
+  if (descriptionEl) {
+    descriptionEl.textContent = description;
+    descriptionEl.hidden = !description;
+  }
+
+  const genres = heroGenresText(movie);
   const metaEl = document.getElementById('hero-meta');
   if (metaEl) {
-    metaEl.textContent = meta;
+    metaEl.textContent = genres;
+    metaEl.hidden = !genres;
   }
 
   for (const id of ['hero-watch', 'hero-details']) {

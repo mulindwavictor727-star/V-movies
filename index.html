@@ -47,25 +47,59 @@
         aria-labelledby="hero-title"
         hidden
       >
-        <div class="homepage-hero__media">
-          <span class="movie-card__poster homepage-hero__poster">
-            <span class="movie-card__poster-fallback type-body-md"></span>
-          </span>
+        <div class="homepage-hero__stage">
+          <span
+            class="movie-card__poster-fallback type-body-md homepage-hero__fallback"
+          ></span>
+          <div
+            class="homepage-hero__shade homepage-hero__shade--bottom"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="homepage-hero__shade homepage-hero__shade--side"
+            aria-hidden="true"
+          ></div>
+          <div class="homepage-hero__overlay">
+            <p
+              class="homepage-hero__eyebrow type-label-md"
+              id="hero-eyebrow"
+            ></p>
+            <h2
+              class="homepage-hero__title type-display-lg"
+              id="hero-title"
+            ></h2>
+          </div>
         </div>
-        <div class="homepage-hero__content">
-          <p class="homepage-hero__eyebrow type-label-lg">Featured</p>
-          <h2 class="homepage-hero__title type-display-lg" id="hero-title"></h2>
-          <p class="homepage-hero__meta type-body-md" id="hero-meta"></p>
+        <div class="homepage-hero__details">
+          <p
+            class="homepage-hero__description type-body-md"
+            id="hero-description"
+            hidden
+          ></p>
           <div class="homepage-hero__actions">
-            <a class="btn btn--primary type-label-lg" id="hero-watch" href="#"
-              >Watch Now</a
-            >
+            <a class="btn btn--primary type-label-lg" id="hero-watch" href="#">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              Watch Now
+            </a>
             <a
               class="btn btn--secondary type-label-lg"
               id="hero-details"
               href="#"
               >More Details</a
             >
+            <span
+              class="homepage-hero__meta type-body-sm"
+              id="hero-meta"
+              hidden
+            ></span>
           </div>
         </div>
       </section>
