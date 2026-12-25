@@ -144,6 +144,69 @@ export async function getGenres() {
   return [...seen.values()].sort((a, b) => a.localeCompare(b));
 }
 
+/**
+ * Counts how many catalogue entries carry each genre. Names are deduplicated
+ * case insensitively keeping the casing of first encounter, matching
+ * getGenres(); a movie listing the same genre twice in different casings
+ * counts once. Sorted with `localeCompare`.
+ * @returns {Promise<Array<{ name: string, count: number }>>} Genre names with film counts.
+ */
+export async function getGenreCounts() {
+  const movies = await load();
+  const byKey = new Map();
+  for (const movie of movies) {
+    if (!movie || !Array.isArray(movie.genres)) {
+      continue;
+    }
+    const keys = new Set();
+    for (const genre of movie.genres) {
+      if (typeof genre !== 'string') {
+        continue;
+      }
+      const name = genre.trim();
+      if (!name) {
+        continue;
+      }
+      const key = name.toLowerCase();
+      if (keys.has(key)) {
+        continue;
+      }
+      keys.add(key);
+      const entry = byKey.get(key);
+      if (entry) {
+        entry.count += 1;
+      } else {
+        byKey.set(key, { name, count: 1 });
+      }
+    }
+  }
+  return [...byKey.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * Lists every entry carrying the given genre. Matching is case insensitive
+ * on trimmed genre names; a multi genre movie appears under each of its
+ * genres. Results keep catalogue file order.
+ * @param {string} genre - Genre name to match.
+ * @returns {Promise<object[]>} Movies carrying the genre; empty for a blank or unmatched name.
+ */
+export async function getMoviesByGenre(genre) {
+  const movies = await load();
+  const needle = typeof genre === 'string' ? genre.trim().toLowerCase() : '';
+  if (!needle) {
+    return [];
+  }
+  return movies.filter(
+    (movie) =>
+      movie &&
+      Array.isArray(movie.genres) &&
+      movie.genres.some(
+        (entry) =>
+          typeof entry === 'string' && entry.trim().toLowerCase() === needle,
+      ),
+  );
+}
+
 export async function getBySlug(slug) {
   const movies = await load();
   return movies.find((movie) => movie.slug === slug) || null;

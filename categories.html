@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Categories | V Movies</title>
+    <title>Genres | V Movies</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/categories.css" />
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
@@ -36,14 +37,45 @@
       </nav>
     </header>
     <main class="page" id="main-content">
-      <h1 class="type-display-lg">Genres</h1>
-      <div class="chip-group" role="group" aria-label="Browse by genre">
-        <a class="chip type-label-md" href="categories.html">Drama</a>
-        <a class="chip type-label-md" href="categories.html">Sci-Fi</a>
-        <a class="chip type-label-md" href="categories.html">Thriller</a>
-        <a class="chip type-label-md" href="categories.html">Adventure</a>
-        <a class="chip type-label-md" href="categories.html">Horror</a>
-      </div>
+      <section
+        class="categories-explore"
+        id="explore-section"
+        aria-labelledby="explore-genres-heading"
+        hidden
+      >
+        <div class="categories-explore__heading">
+          <h1 id="explore-genres-heading" class="type-headline-lg">
+            Explore Genres
+          </h1>
+          <span
+            class="categories-explore__count type-label-sm"
+            id="genre-count-label"
+          ></span>
+        </div>
+        <div class="genre-grid" id="genre-grid"></div>
+      </section>
+      <section
+        class="categories-movies"
+        id="movies-section"
+        aria-labelledby="movies-heading"
+        hidden
+      >
+        <div class="categories-movies__heading">
+          <h2 id="movies-heading" class="type-headline-md"></h2>
+          <span
+            class="categories-movies__count type-label-md"
+            id="movies-count"
+            hidden
+          ></span>
+        </div>
+        <div class="movie-grid" id="genre-movie-grid"></div>
+        <p class="state-message" id="genre-message" hidden></p>
+      </section>
+      <noscript>
+        <p class="state-message">
+          This site needs JavaScript to browse the catalogue.
+        </p>
+      </noscript>
     </main>
     <footer class="site-footer">
       <div class="site-footer__inner">
