@@ -359,17 +359,13 @@ async function init() {
   }
 
   const slug = new URLSearchParams(window.location.search).get('slug');
-  console.log('Slug from URL:', slug);
   const trimmedSlug = typeof slug === 'string' ? slug.trim() : '';
-  console.log('Trimmed slug:', trimmedSlug);
   if (!trimmedSlug) {
-    console.log('No slug, rendering not found');
     renderNotFound(main);
     return;
   }
 
   const movie = await getBySlug(trimmedSlug);
-  console.log('Movie found:', movie);
   if (movie) {
     renderMovie(main, movie);
     const allMovies = await getAll();
@@ -391,10 +387,8 @@ async function init() {
   }
 
   if (hasLoadError()) {
-    console.log('Load error, rendering load error state');
     renderLoadError(main);
   } else {
-    console.log('Movie not found, rendering not found');
     renderNotFound(main);
   }
 }

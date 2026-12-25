@@ -4,26 +4,34 @@
 const CATALOGUE_URL = 'data/movies.json';
 
 let cache = null;
+let pending = null;
 let loadError = false;
 
-async function load() {
+function load() {
   if (cache) {
-    return cache;
+    return Promise.resolve(cache);
   }
-  try {
-    const response = await fetch(CATALOGUE_URL);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const movies = await response.json();
-    cache = Array.isArray(movies) ? movies : [];
-    return cache;
-  } catch (error) {
-    loadError = true;
-    console.error('Failed to load movie catalogue:', error);
-    cache = [];
-    return cache;
+  if (!pending) {
+    pending = (async () => {
+      try {
+        const response = await fetch(CATALOGUE_URL);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const movies = await response.json();
+        cache = Array.isArray(movies) ? movies : [];
+        return cache;
+      } catch (error) {
+        loadError = true;
+        console.error('Failed to load movie catalogue:', error);
+        cache = [];
+        return cache;
+      } finally {
+        pending = null;
+      }
+    })();
   }
+  return pending;
 }
 
 /**
