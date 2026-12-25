@@ -15,18 +15,18 @@ Ship authored HTML, CSS, and ES module JavaScript with no build step. `npm` scri
 
 ## Proposed stack
 
-| Layer | Choice | Reason |
-|---|---|---|
-| Language | HTML5, CSS3, vanilla JavaScript (ES6+ modules) | Fixed by the product spec; no framework needed for this size of site |
-| Framework | None | Product spec forbids frameworks; hand written modules are sufficient |
-| Content / data | `data/movies.json`, a flat array of movie objects | Product spec fixes JSON as the catalogue; the exact schema is decided by the data model feature |
-| Rendering | Client side rendering from one shared data module | Matches the spec; SEO consequences are deferred to the SEO feature |
-| Build tooling | None | No bundler or transpiler; files deploy exactly as authored |
-| Dev server | `serve` via npm scripts (`npm run dev`, `npm start`), running `serve . --no-clipboard` on the default port 3000 | Serves the directory over HTTP so `fetch('data/movies.json')` works; no SPA fallback so `.html` URLs and `404.html` behave correctly |
-| Package manifest | Minimal `package.json` (`name`, `version`, `private`, `description`, `engines: node >=18`, the two scripts, `serve` `^14.2.1` as the only dev dependency) | Keeps the scaffold honest; feature 2 adds lint and format to the same file |
-| Version control | Git locally now, GitHub remote added by the deployment feature | Product spec fixes GitHub; `git init` and an initial commit happen in the scaffold |
-| Hosting | Vercel static hosting, zero configuration | Product spec fixes Vercel; it auto detects static sites, so no `vercel.json` is needed |
-| Observability | None | Static public site with no user data; analytics is explicitly deferred in the scope |
+| Layer            | Choice                                                                                                                                                    | Reason                                                                                                                               |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Language         | HTML5, CSS3, vanilla JavaScript (ES6+ modules)                                                                                                            | Fixed by the product spec; no framework needed for this size of site                                                                 |
+| Framework        | None                                                                                                                                                      | Product spec forbids frameworks; hand written modules are sufficient                                                                 |
+| Content / data   | `data/movies.json`, a flat array of movie objects                                                                                                         | Product spec fixes JSON as the catalogue; the exact schema is decided by the data model feature                                      |
+| Rendering        | Client side rendering from one shared data module                                                                                                         | Matches the spec; SEO consequences are deferred to the SEO feature                                                                   |
+| Build tooling    | None                                                                                                                                                      | No bundler or transpiler; files deploy exactly as authored                                                                           |
+| Dev server       | `serve` via npm scripts (`npm run dev`, `npm start`), running `serve . --no-clipboard` on the default port 3000                                           | Serves the directory over HTTP so `fetch('data/movies.json')` works; no SPA fallback so `.html` URLs and `404.html` behave correctly |
+| Package manifest | Minimal `package.json` (`name`, `version`, `private`, `description`, `engines: node >=18`, the two scripts, `serve` `^14.2.1` as the only dev dependency) | Keeps the scaffold honest; feature 2 adds lint and format to the same file                                                           |
+| Version control  | Git locally now, GitHub remote added by the deployment feature                                                                                            | Product spec fixes GitHub; `git init` and an initial commit happen in the scaffold                                                   |
+| Hosting          | Vercel static hosting, zero configuration                                                                                                                 | Product spec fixes Vercel; it auto detects static sites, so no `vercel.json` is needed                                               |
+| Observability    | None                                                                                                                                                      | Static public site with no user data; analytics is explicitly deferred in the scope                                                  |
 
 ## Structure and conventions
 
@@ -82,16 +82,19 @@ Module and URL conventions:
 ## Consequences
 
 **Positive**:
+
 - Every feature builds against one layout and one data access pattern; the Tracer Bullet slice can go JSON to card to player without restructuring.
 - Zero build means zero build failures in CI and on Vercel; deploys are a push.
 - The only dependency (`serve`, dev only) is small, boring, and well understood.
 
 **Negative / tradeoffs**:
+
 - No minification or bundling; pages ship whatever CSS and JS is authored until the performance feature measures a real problem.
 - Every page downloads and parses the full `movies.json`; fine at catalogue scale, but a very large catalogue would need splitting or a build step later.
 - Client side rendering means crawlers see an empty shell until the SEO feature decides whether prerendering is needed.
 
 **Neutral**:
+
 - Lint and format land in feature 2 on this same `package.json`; nothing here blocks that.
 - The JSON schema is deliberately undecided here; `data/movies.json` is just `[]` until the data model feature defines it.
 - If SEO later requires per movie URLs or prerendered metadata, the zero build decision may be revisited; that is feature 10's call, not this spec's.

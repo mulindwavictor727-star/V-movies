@@ -9,108 +9,135 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## At a glance
 
-| # | Feature | Phase | Status |
-|---|---------|-------|--------|
-| 1 | Stack & architecture | Foundation | done |
-| 2 | Coding standards & tooling | Foundation | planned |
-| 3 | Movie catalogue data model | Foundation | planned |
-| 4 | Design system & UI foundation | Foundation | planned |
-| 5 | Catalogue loop & movie page | Slice 1 | planned |
-| 6 | Homepage | Slice 2 | planned |
-| 7 | Categories | Slice 3 | planned |
-| 8 | Search | Slice 4 | planned |
-| 9 | About & 404 pages | Slice 5 | planned |
-| 10 | SEO & discoverability | Slice 6 | planned |
-| 11 | Responsive & performance pass | Slice 7 | planned |
-| 12 | Deployment pipeline | Launch | planned |
-| 13 | Content workflow | Launch | planned |
+| #   | Feature                       | Phase      | Status      |
+| --- | ----------------------------- | ---------- | ----------- |
+| 1   | Stack & architecture          | Foundation | done        |
+| 2   | Coding standards & tooling    | Foundation | in-progress |
+| 3   | Movie catalogue data model    | Foundation | planned     |
+| 4   | Design system & UI foundation | Foundation | planned     |
+| 5   | Catalogue loop & movie page   | Slice 1    | planned     |
+| 6   | Homepage                      | Slice 2    | planned     |
+| 7   | Categories                    | Slice 3    | planned     |
+| 8   | Search                        | Slice 4    | planned     |
+| 9   | About & 404 pages             | Slice 5    | planned     |
+| 10  | SEO & discoverability         | Slice 6    | planned     |
+| 11  | Responsive & performance pass | Slice 7    | planned     |
+| 12  | Deployment pipeline           | Launch     | planned     |
+| 13  | Content workflow              | Launch     | planned     |
 
 ## Foundations
 
 ### 1. Stack & architecture · Beta
+
 Decide and record the stack: static HTML/CSS/vanilla JS per the spec, project layout, how JSON is loaded, how the single movie template resolves slugs, and what tooling the scaffold needs. The product spec already fixes the big calls (no framework, no backend, Vercel), so the spec mostly pins down structure and conventions.
 **Done when:** an architecture spec records the decisions and the empty scaffold boots locally and passes build.
 spec [0001](../specs/0001-stack-and-architecture/index.md) · code in `.`
+
 - [x] Decide the stack (spec): `/architect stack & architecture`
 - [x] Scaffold from the decision: `/develop stack & architecture`
 - [x] Verify it: `/check verify stack & architecture`
 - [ ] Test it: `/test stack & architecture` (skipped)
 
 ### 2. Coding standards & tooling
+
 Capture conventions into root `AGENTS.md` from the real scaffolded project, then install lint, format, and pre commit enforcement.
 **Done when:** `AGENTS.md` reflects the real stack and lint/format run clean on the scaffold.
-- [ ] Capture conventions + tooling choices: `/audit`
-- [ ] Install the tooling: `/develop tooling`
+spec [0002](../specs/0002-coding-standards-and-tooling.md) (assumed, owes ratification) · code in `.`
+
+- [x] Capture conventions + tooling choices: `/audit`
+- [x] Install the tooling: `/develop tooling`
 
 ### 3. Movie catalogue data model · needs a decision · Beta
+
 The `movies.json` schema and its rules: required fields, slug format, genre vocabulary, featured and trending flags, language and translation fields, poster asset paths, and how duplicates and bad entries are caught before deploy.
 **Done when:** the schema and validation rules are specified well enough that a movie entry can be added without further decisions.
+
 - [ ] Design it (spec): `/architect movie catalogue data model`
 
 ### 4. Design system & UI foundation · needs a decision
+
 The visual language: dark cinematic theme per the spec (deep navy and black, electric blue accent, white type), movie card component, layout primitives, and base responsive behavior. The Stitch mockups and `stitch_v_movies_platform_mockups/v_movies_design_system.md` already exist and should feed this.
 **Done when:** `design.md` plus base components cover type, color, spacing, cards, and focus/keyboard states.
+
 - [ ] Design it (spec): `/architect design system & UI foundation`
 
 ## Slice 1: Catalogue loop & movie page
 
 ### 5. Catalogue loop & movie page
+
 The walking skeleton, merged with the first real slice: load `movies.json`, render movie cards from data, and serve `movie.html?slug=...` with title, poster, description, genres, language, year, and a responsive embedded YouTube player with graceful fallback when a video cannot embed.
 **Done when:** one real movie travels JSON → card → details page → playable embed, end to end.
+
 - [ ] Build it: `/develop catalogue loop & movie page`
 
 ## Slice 2: Homepage
 
 ### 6. Homepage · needs a decision
+
 The main discovery page: navigation bar, featured movie hero with Watch and More Details actions, genre shortcuts, Trending Now row, and Recently Added sorted by date. The open decision is how featured and trending selections are determined from the catalogue.
 **Done when:** every section renders from real catalogue data, featured and trending follow the decided rule, and empty states look intentional.
+
 - [ ] Design it (spec): `/architect homepage`
 
 ## Slice 3: Categories
 
 ### 7. Categories
+
 Genre listing page where picking a genre shows its movies; multi genre movies appear under each of their genres.
 **Done when:** every genre in the catalogue lists its movies and unknown genres show a graceful empty state.
+
 - [ ] Build it: `/develop categories`
 
 ## Slice 4: Search
 
 ### 8. Search · needs a decision
+
 Client side search across titles, original titles, genres, and language with results updating without a backend. Matching rules, ranking, and empty state behavior need deciding.
 **Done when:** a query returns matching movies live, results link to movie pages, and no matches shows a useful message.
+
 - [ ] Design it (spec): `/architect search`
 
 ## Slice 5: About & 404 pages
 
 ### 9. About & 404 pages
+
 The About page explaining the V Movies concept ("One for all of us.") and a custom 404 page for bad movie slugs and dead links.
 **Done when:** About renders the concept content and any unknown slug or URL lands on the 404 page.
+
 - [ ] Build it: `/develop about & 404 pages`
 
 ## Slice 6: SEO & discoverability
 
 ### 10. SEO & discoverability · needs a decision
+
 Unique titles, meta descriptions, Open Graph tags, canonical URLs, sitemap, robots.txt, and alt text. The open decision is how per movie metadata is delivered on a single static `movie.html` template (for example prerendered variants vs client side injection and what crawlers actually see).
 **Done when:** every page type exposes correct metadata and a sitemap plus robots.txt are served.
+
 - [ ] Design it (spec): `/architect SEO & discoverability`
 
 ## Slice 7: Responsive & performance pass
 
 ### 11. Responsive & performance pass
+
 Verify and tighten the whole site across desktop, tablet, and phones: layout breakpoints, readable descriptions, comfortable playback, lazy loaded posters and players, minimal JavaScript, graceful handling of missing fields.
 **Done when:** all pages pass a device spot check and Lighthouse style performance is acceptable on the heaviest page.
+
 - [ ] Build it: `/develop responsive & performance pass`
 
 ## Launch
 
 ### 12. Deployment pipeline
+
 GitHub repository for the source, Vercel connected to the production branch so every push deploys automatically, and a clean deploy of the static site.
 **Done when:** pushing to the production branch produces a live Vercel deployment of the site.
+
 - [ ] Build it: `/develop deployment pipeline`
 
 ### 13. Content workflow · needs a decision
+
 The repeatable process for adding movies: verify the YouTube source, extract the video ID, gather poster art with proper rights, write the JSON entry, validate, dedupe, commit, and let Vercel deploy. Includes how poster assets are sourced and licensed.
 **Done when:** adding one real verified movie follows the documented workflow end to end with no invented information.
+
 - [ ] Design it (spec): `/architect content workflow`
 
 ## Deferred
@@ -129,12 +156,12 @@ Out of scope for the current build pass, kept so the plan stays honest.
 
 **Feature lifecycle**: the scope updates as a feature moves; each row is what it shows and who sets it:
 
-| State | Set by | The feature shows |
-|---|---|---|
-| `planned` · needs a decision | `/scope` | one box: `Design it (spec): /architect <feature>` |
-| `in-progress` (designed) | **`/architect` at spec capture** | `Design it` ticked; spec linked; `Build it: /develop <feature>` + **2 to 5 milestones**; the tier's closing boxes (Prototype: none, `/develop` closes it); any surfaced follow-up enrolled |
-| `in-progress` (building) | `/develop` | milestone sub-boxes tick one by one; code pointer filled |
-| `done` | **you, when you decide it is** (any skill sets it when you say so); `/sync` reconciles | boxes you ran ticked, skipped ones marked skipped; for Prototype the closing stage is `/develop` itself |
+| State                        | Set by                                                                                 | The feature shows                                                                                                                                                                          |
+| ---------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `planned` · needs a decision | `/scope`                                                                               | one box: `Design it (spec): /architect <feature>`                                                                                                                                          |
+| `in-progress` (designed)     | **`/architect` at spec capture**                                                       | `Design it` ticked; spec linked; `Build it: /develop <feature>` + **2 to 5 milestones**; the tier's closing boxes (Prototype: none, `/develop` closes it); any surfaced follow-up enrolled |
+| `in-progress` (building)     | `/develop`                                                                             | milestone sub-boxes tick one by one; code pointer filled                                                                                                                                   |
+| `done`                       | **you, when you decide it is** (any skill sets it when you say so); `/sync` reconciles | boxes you ran ticked, skipped ones marked skipped; for Prototype the closing stage is `/develop` itself                                                                                    |
 
 - **Next step** = the first unticked box (always a command or a tracked milestone).
 - **needs a decision** = run `/architect` first; otherwise straight to `/develop` (or `/audit` for standards & tooling). The tag drops once the spec is captured.
