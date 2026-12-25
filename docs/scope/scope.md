@@ -9,21 +9,21 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## At a glance
 
-| #   | Feature                       | Phase      | Status  |
-| --- | ----------------------------- | ---------- | ------- |
-| 1   | Stack & architecture          | Foundation | done    |
-| 2   | Coding standards & tooling    | Foundation | done    |
-| 3   | Movie catalogue data model    | Foundation | planned |
-| 4   | Design system & UI foundation | Foundation | planned |
-| 5   | Catalogue loop & movie page   | Slice 1    | planned |
-| 6   | Homepage                      | Slice 2    | planned |
-| 7   | Categories                    | Slice 3    | planned |
-| 8   | Search                        | Slice 4    | planned |
-| 9   | About & 404 pages             | Slice 5    | planned |
-| 10  | SEO & discoverability         | Slice 6    | planned |
-| 11  | Responsive & performance pass | Slice 7    | planned |
-| 12  | Deployment pipeline           | Launch     | planned |
-| 13  | Content workflow              | Launch     | planned |
+| #   | Feature                       | Phase      | Status      |
+| --- | ----------------------------- | ---------- | ----------- |
+| 1   | Stack & architecture          | Foundation | done        |
+| 2   | Coding standards & tooling    | Foundation | done        |
+| 3   | Movie catalogue data model    | Foundation | in-progress |
+| 4   | Design system & UI foundation | Foundation | in-progress |
+| 5   | Catalogue loop & movie page   | Slice 1    | planned     |
+| 6   | Homepage                      | Slice 2    | planned     |
+| 7   | Categories                    | Slice 3    | planned     |
+| 8   | Search                        | Slice 4    | planned     |
+| 9   | About & 404 pages             | Slice 5    | planned     |
+| 10  | SEO & discoverability         | Slice 6    | planned     |
+| 11  | Responsive & performance pass | Slice 7    | planned     |
+| 12  | Deployment pipeline           | Launch     | planned     |
+| 13  | Content workflow              | Launch     | planned     |
 
 ## Foundations
 
@@ -47,19 +47,32 @@ spec [0002](../specs/0002-coding-standards-and-tooling/index.md) (assumed, owes 
 - [x] Capture conventions + tooling choices: `/audit`
 - [x] Install the tooling: `/develop tooling`
 
-### 3. Movie catalogue data model · needs a decision · Beta
+### 3. Movie catalogue data model · Beta
 
 The `movies.json` schema and its rules: required fields, slug format, genre vocabulary, featured and trending flags, language and translation fields, poster asset paths, and how duplicates and bad entries are caught before deploy.
 **Done when:** the schema and validation rules are specified well enough that a movie entry can be added without further decisions.
+spec [0003](../specs/0003-movie-catalogue-data-model/index.md) · code in `scripts/`
 
-- [ ] Design it (spec): `/architect movie catalogue data model`
+- [x] Design it (spec): `/architect movie catalogue data model`
+- [x] Build it: `/develop movie catalogue data model`
+  - [x] Validator script: field rules, uniqueness, poster checks, grouped output (AC-1 to AC-7, AC-9)
+  - [x] Pre commit gate: `npm run validate` plus lint-staged wiring and README note (AC-8)
+  - [x] End to end proof against fixtures and the empty catalogue (AC-2, AC-3)
+- [x] Verify it: `/check verify movie catalogue data model`
+- [x] Test it: `/test movie catalogue data model`
 
-### 4. Design system & UI foundation · needs a decision
+### 4. Design system & UI foundation
 
 The visual language: dark cinematic theme per the spec (deep navy and black, electric blue accent, white type), movie card component, layout primitives, and base responsive behavior. The Stitch mockups and `stitch_v_movies_platform_mockups/v_movies_design_system.md` already exist and should feed this.
 **Done when:** `design.md` plus base components cover type, color, spacing, cards, and focus/keyboard states.
 
-- [ ] Design it (spec): `/architect design system & UI foundation`
+- [x] Design it (spec): `/architect design system & UI foundation`
+- [ ] Build it: `/develop design system & UI foundation`
+  - [ ] Fonts, tokens, and base styles in `css/style.css` (AC-2, AC-3)
+  - [ ] `design.md` component contract in the Stitch folder (AC-1)
+  - [ ] Shared components and poster fallback in `css/components.css` (AC-4, AC-5, AC-6)
+  - [ ] Responsive rules, skip link targets, and verification pass (AC-5, AC-7, AC-8, AC-9)
+        spec [0004](../specs/0004-design-system-ui-foundation/index.md)
 
 ## Slice 1: Catalogue loop & movie page
 

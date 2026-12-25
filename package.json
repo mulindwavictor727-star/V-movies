@@ -12,6 +12,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "validate": "node scripts/validate-movies.mjs",
+    "test": "vitest run",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -21,6 +23,12 @@
     ],
     "*.{html,css,json,md,yml,yaml}": [
       "prettier --write"
+    ],
+    "data/movies.json": [
+      "node scripts/validate-movies.mjs"
+    ],
+    "assets/images/posters/**": [
+      "node scripts/validate-movies.mjs"
     ]
   },
   "devDependencies": {
@@ -30,6 +38,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "serve": "^14.2.1"
+    "serve": "^14.2.1",
+    "vitest": "^5.1.2"
   }
 }
