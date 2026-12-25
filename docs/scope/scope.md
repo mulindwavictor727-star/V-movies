@@ -17,7 +17,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 4   | Design system & UI foundation | Foundation | done        |
 | 5   | Catalogue loop & movie page   | Slice 1    | done        |
 | 6   | Homepage                      | Slice 2    | in-progress |
-| 7   | Categories                    | Slice 3    | planned     |
+| 7   | Categories                    | Slice 3    | in-progress |
 | 8   | Search                        | Slice 4    | planned     |
 | 9   | About & 404 pages             | Slice 5    | planned     |
 | 10  | SEO & discoverability         | Slice 6    | planned     |
@@ -109,12 +109,17 @@ spec [0006](../specs/0006-homepage/index.md) · code in `js/`, `css/`, `index.ht
 
 ## Slice 3: Categories
 
-### 7. Categories
+### 7. Categories · in-progress
 
 Genre listing page where picking a genre shows its movies; multi genre movies appear under each of their genres.
 **Done when:** every genre in the catalogue lists its movies and unknown genres show a graceful empty state.
 
-- [ ] Build it: `/develop categories`
+- [x] Build it: `/develop categories`
+  - [x] Genre count and per genre movie accessors in `js/data/movies.js`
+  - [x] Genre tile grid and selected collection markup, styles, and `?genre=` reader in `js/categories.js`
+  - [x] Lint, format, validate, and browser pass on selection, default, unknown genre, and error states
+
+spec [0007](../specs/0007-categories/index.md) (assumed, owes ratification) · code in `js/`, `css/`, `categories.html`
 
 ## Slice 4: Search
 
