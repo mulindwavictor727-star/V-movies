@@ -1,4 +1,5 @@
 # V MOVIES
+
 ## Technical Product & Architecture Specification
 
 **Slogan:** One for all of us.
@@ -10,6 +11,7 @@ V Movies is a static, YouTube-powered movie discovery and streaming website.
 Its primary purpose is to solve the problem of misleading movie titles, inaccurate thumbnails, poor categorization, and inadequate movie descriptions commonly encountered when searching for movies on YouTube.
 
 V Movies provides a curated catalogue where every movie is properly identified and presented with:
+
 - Accurate movie title.
 - Original title, where applicable.
 - Correct movie poster or thumbnail.
@@ -24,6 +26,7 @@ The platform is designed to make movie discovery straightforward and provide a c
 ## 2. Core Technical Decisions
 
 ### Frontend
+
 - HTML5 — website structure and content.
 - CSS3 — styling, layouts, animations, responsiveness.
 - Vanilla JavaScript (ES6+) — application logic, search, filtering, navigation, and dynamic rendering.
@@ -31,6 +34,7 @@ The platform is designed to make movie discovery straightforward and provide a c
 No frontend framework is required for the initial version.
 
 ### Backend
+
 - No backend.
 - No server-side application.
 - No database server.
@@ -40,12 +44,14 @@ No frontend framework is required for the initial version.
 The website must operate as a static website.
 
 ### Content Storage
+
 - JSON files will serve as the movie catalogue.
 - Movie information will be stored locally within the project repository.
 - Movie posters and other owned or appropriately licensed assets will be stored in the assets directory.
 - JavaScript will read the JSON catalogue and dynamically render the content.
 
 ### Video Source
+
 - YouTube is the primary video hosting and playback platform.
 - Movies will be displayed using YouTube's official embedded player.
 - Store YouTube video IDs rather than downloading or rehosting videos.
@@ -53,10 +59,12 @@ The website must operate as a static website.
 - Verify appropriate distribution rights for curated content.
 
 ### Version Control
+
 - GitHub will host the source code.
 - All website changes and movie additions will be committed and pushed to GitHub.
 
 ### Deployment
+
 - Vercel will host the website.
 - Use Vercel's free offering initially.
 - Connect the GitHub repository to Vercel.
@@ -81,29 +89,29 @@ v-movies/
 ├── about.html
 │
 ├── assets/
-│   ├── images/
-│   │   ├── posters/
-│   │   ├── banners/
-│   │   └── branding/
-│   ├── icons/
-│   └── fonts/
+│ ├── images/
+│ │ ├── posters/
+│ │ ├── banners/
+│ │ └── branding/
+│ ├── icons/
+│ └── fonts/
 │
 ├── css/
-│   ├── style.css
-│   ├── components.css
-│   ├── movie.css
-│   └── responsive.css
+│ ├── style.css
+│ ├── components.css
+│ ├── movie.css
+│ └── responsive.css
 │
 ├── js/
-│   ├── app.js
-│   ├── movies.js
-│   ├── movie-details.js
-│   ├── search.js
-│   ├── categories.js
-│   └── navigation.js
+│ ├── app.js
+│ ├── movies.js
+│ ├── movie-details.js
+│ ├── search.js
+│ ├── categories.js
+│ └── navigation.js
 │
 ├── data/
-│   └── movies.json
+│ └── movies.json
 │
 └── README.md
 
@@ -116,24 +124,25 @@ The movie catalogue will be maintained in JSON.
 Example:
 
 {
-  "id": "movie-001",
-  "slug": "the-last-warrior",
-  "title": "The Last Warrior",
-  "originalTitle": "Original Movie Title",
-  "description": "A warrior embarks on a dangerous journey...",
-  "genres": ["Action", "Adventure"],
-  "language": "English",
-  "translation": "Original",
-  "year": 2024,
-  "youtubeId": "YOUTUBE_VIDEO_ID",
-  "poster": "assets/images/posters/movie-001.jpg",
-  "featured": true,
-  "dateAdded": "2026-12-25"
+"id": "movie-001",
+"slug": "the-last-warrior",
+"title": "The Last Warrior",
+"originalTitle": "Original Movie Title",
+"description": "A warrior embarks on a dangerous journey...",
+"genres": ["Action", "Adventure"],
+"language": "English",
+"translation": "Original",
+"year": 2024,
+"youtubeId": "YOUTUBE_VIDEO_ID",
+"poster": "assets/images/posters/movie-001.jpg",
+"featured": true,
+"dateAdded": "2026-12-25"
 }
 
 The actual catalogue must contain verified movie information rather than example entries.
 
 The schema should support:
+
 - Multiple genres per movie.
 - Original and translated versions.
 - Featured movies.
@@ -224,6 +233,7 @@ Movies with multiple genres should appear in every relevant category.
 Implement client-side search using JavaScript.
 
 Search should support:
+
 - Movie titles.
 - Original titles.
 - Genres.
@@ -242,6 +252,7 @@ Explain the V Movies concept, purpose, and mission.
 Create reusable movie cards.
 
 Each card should display:
+
 - Movie poster.
 - Correct movie title.
 - Release year.
@@ -319,6 +330,7 @@ The website should have a premium, cinematic, modern appearance.
 ### Responsive Design
 
 The website must work across:
+
 - Desktop computers.
 - Laptops.
 - Tablets.
@@ -363,6 +375,7 @@ These are not necessary for the initial product.
 ## 10. Performance and Reliability
 
 The website should:
+
 - Minimize unnecessary JavaScript.
 - Optimize movie poster images.
 - Lazy-load movie artwork where appropriate.
@@ -379,6 +392,7 @@ Because the catalogue is static, it should load quickly and require minimal infr
 ## 11. SEO and Discoverability
 
 Implement:
+
 - Unique page titles.
 - Movie-specific meta descriptions.
 - Descriptive movie URLs.

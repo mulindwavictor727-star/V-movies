@@ -1,0 +1,2 @@
+node scripts/validate-movies.mjs
+npx lint-staged

@@ -1,0 +1,33 @@
+﻿{
+  "skills": {
+    "accessibility-engineering": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "9e7325a8fa085626e4bd459498293431cba202a064dcf6250942f49ed8ae475e",
+      "skillPath": "skills/accessibility-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "vanilla-web": {
+      "commit": "febbad03790f68bd6398c34062f368baac894d92",
+      "computedHash": "4f712799500fce1f8a174ab3857a03ae490dcea2d8466a9cada7a1f0ffcb39e7",
+      "skillPath": "skills/vanilla-web/SKILL.md",
+      "source": "baalimago/skills",
+      "sourceType": "github"
+    },
+    "vitest-skill": {
+      "commit": "871e5eedaa9daba1f92319d13658027bbeccd7f9",
+      "computedHash": "0247da9671f2bdc28e97fb63bb8bd9de2194165203e1e4dab2138908b02846df",
+      "skillPath": "vitest-skill/SKILL.md",
+      "source": "LambdaTest/agent-skills",
+      "sourceType": "github"
+    },
+    "wcag-accessibility": {
+      "commit": "0ef93976748c068989baa9dbe67ad892fe570a17",
+      "computedHash": "8180ca08fb2ce1690ee508485a47aa2d6dba656b777222fc690147472d832fd0",
+      "skillPath": "SKILL.md",
+      "source": "mrKanoh/wcag-accessibility-audit-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

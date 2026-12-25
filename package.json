@@ -4,13 +4,41 @@
   "private": true,
   "description": "V Movies: a static, YouTube powered movie discovery site.",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.22.1 <23 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
     "dev": "serve . --no-clipboard",
-    "start": "serve . --no-clipboard"
+    "start": "serve . --no-clipboard",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "node scripts/validate-movies.mjs",
+    "test": "vitest run",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{html,css,json,md,yml,yaml}": [
+      "prettier --write"
+    ],
+    "data/movies.json": [
+      "node scripts/validate-movies.mjs"
+    ],
+    "assets/images/posters/**": [
+      "node scripts/validate-movies.mjs"
+    ]
   },
   "devDependencies": {
-    "serve": "^14.2.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "serve": "^14.2.1",
+    "vitest": "^5.1.2"
   }
 }

@@ -10,7 +10,7 @@ Zero build vanilla static site: HTML5, CSS3, and ES module JavaScript. No framew
 
 ## Development
 
-Requires Node.js 18 or newer.
+Requires Node.js 22.22.1+, 24.x, or 26+ (Node 23 and 25 are not supported by the current vitest release).
 
 ```sh
 npm install
@@ -20,6 +20,16 @@ npm run dev
 Then open http://localhost:3000.
 
 Note: opening the HTML files directly in a browser breaks `fetch()` of `data/movies.json`, so the dev server is required for local development.
+
+## Catalogue validation
+
+`data/movies.json` is checked against the schema in `docs/specs/0003-movie-catalogue-data-model/index.md`:
+
+```sh
+npm run validate
+```
+
+The validator also runs automatically on pre commit whenever `data/movies.json` or a file under `assets/images/posters/` is staged, and blocks the commit on any error.
 
 ## Deployment
 
