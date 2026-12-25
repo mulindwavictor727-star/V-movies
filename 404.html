@@ -4,43 +4,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page Not Found | V Movies</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
+    <!-- Root relative paths: Vercel serves this page at the requested missing
+         URL, so relative links would resolve under the wrong directory. -->
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/static-pages.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <nav class="site-nav" aria-label="Primary">
-        <a class="site-nav__wordmark type-headline-md" href="index.html"
+        <a class="site-nav__wordmark type-headline-md" href="/index.html"
           ><span>V</span> MOVIES</a
         >
         <ul class="site-nav__list">
           <li>
-            <a class="site-nav__link type-label-md" href="index.html">Home</a>
+            <a class="site-nav__link type-label-md" href="/index.html">Home</a>
           </li>
           <li>
-            <a class="site-nav__link type-label-md" href="search.html"
+            <a class="site-nav__link type-label-md" href="/search.html"
               >Search</a
             >
           </li>
           <li>
-            <a class="site-nav__link type-label-md" href="categories.html"
+            <a class="site-nav__link type-label-md" href="/categories.html"
               >Genres</a
             >
+          </li>
+          <li>
+            <a class="site-nav__link type-label-md" href="/about.html">About</a>
           </li>
         </ul>
       </nav>
     </header>
-    <main class="page" id="main-content">
-      <h1 class="type-display-lg">404</h1>
-      <p class="type-body-lg">This page does not exist.</p>
-      <p class="type-body-lg">One for all of us.</p>
-      <p>
-        <a class="btn btn--primary type-label-lg" href="index.html"
-          >Back to V Movies</a
-        >
-      </p>
+    <main class="page static-page not-found" id="main-content">
+      <div class="not-found__block">
+        <p class="not-found__code type-display-lg" aria-hidden="true">404</p>
+        <h1 class="type-headline-lg">Page Not Found</h1>
+        <p class="not-found__message type-body-lg">
+          The link may be old or the address may be wrong. Head back to the
+          catalogue and keep watching.
+        </p>
+        <p class="type-body-sm">One for all of us.</p>
+        <div class="static-actions">
+          <a class="btn btn--primary type-label-lg" href="/index.html"
+            >Back to V Movies</a
+          >
+          <a class="btn btn--ghost type-label-lg" href="/categories.html"
+            >Browse Genres</a
+          >
+        </div>
+      </div>
     </main>
     <footer class="site-footer">
       <div class="site-footer__inner">
@@ -50,6 +65,6 @@
         <p class="site-footer__tagline type-body-sm">One for all of us.</p>
       </div>
     </footer>
-    <script type="module" src="js/navigation.js"></script>
+    <script type="module" src="/js/navigation.js"></script>
   </body>
 </html>
