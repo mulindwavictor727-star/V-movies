@@ -16,7 +16,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 3   | Movie catalogue data model    | Foundation | in-progress |
 | 4   | Design system & UI foundation | Foundation | done        |
 | 5   | Catalogue loop & movie page   | Slice 1    | done        |
-| 6   | Homepage                      | Slice 2    | planned     |
+| 6   | Homepage                      | Slice 2    | in-progress |
 | 7   | Categories                    | Slice 3    | planned     |
 | 8   | Search                        | Slice 4    | planned     |
 | 9   | About & 404 pages             | Slice 5    | planned     |
@@ -93,12 +93,19 @@ spec [0005](../specs/0005-catalogue-loop-and-movie-page/index.md) · code in `js
 
 ## Slice 2: Homepage
 
-### 6. Homepage · needs a decision
+### 6. Homepage · in-progress
 
-The main discovery page: navigation bar, featured movie hero with Watch and More Details actions, genre shortcuts, Trending Now row, and Recently Added sorted by date. The open decision is how featured and trending selections are determined from the catalogue.
+The main discovery page: featured movie hero with Watch and More Details actions, genre shortcuts, Trending Now row, Recently Added sorted by date, and the catalogue grid kept below. Featured and trending come from the `featured` and `trending` flags; the hero falls back to newest `dateAdded` when nothing is flagged.
 **Done when:** every section renders from real catalogue data, featured and trending follow the decided rule, and empty states look intentional.
 
-- [ ] Design it (spec): `/architect homepage`
+- [x] Design it (spec): `/architect homepage`
+- [x] Build it: `/develop homepage`
+  - [x] Catalogue accessors for featured, trending, recently added, and genres (AC-1 to AC-4)
+  - [x] Homepage render module plus hero, chip row, and card rows markup and styles (AC-1 to AC-4, AC-6, AC-7, AC-9)
+  - [x] Wire sections above the catalogue grid and confirm empty, error, and single movie states (AC-5 to AC-8)
+  - [x] Lint, format, validate, and browser pass on section order and keyboard flow (AC-6, AC-9)
+
+spec [0006](../specs/0006-homepage/index.md) · code in `js/`, `css/`, `index.html`
 
 ## Slice 3: Categories
 

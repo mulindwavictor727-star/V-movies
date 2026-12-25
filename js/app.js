@@ -2,6 +2,7 @@
 
 import { getAll, hasLoadError } from './data/movies.js';
 import { createMovieCard } from './movie-card.js';
+import { renderHomepageSections } from './homepage.js';
 
 const EMPTY_MESSAGE = 'No movies in the catalogue yet.';
 const ERROR_MESSAGE =
@@ -18,6 +19,8 @@ async function init() {
   if (!grid || !message) {
     return;
   }
+
+  await renderHomepageSections();
 
   const movies = await getAll();
   if (hasLoadError()) {

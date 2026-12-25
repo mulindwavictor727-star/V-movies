@@ -7,8 +7,8 @@
     "node": ">=22.22.1 <23 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
-    "dev": "serve . --no-clipboard",
-    "start": "serve . --no-clipboard",
+    "dev": "python -m http.server 3000",
+    "start": "python -m http.server 3000",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

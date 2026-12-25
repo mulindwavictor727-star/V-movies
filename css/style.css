@@ -249,6 +249,12 @@
   padding: 0;
 }
 
+/* Author display rules (grid, flex) would otherwise beat the UA
+   [hidden] rule; keep hidden sections hidden. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   color-scheme: dark;
 }
