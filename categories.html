@@ -3,7 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- seo:start -->
     <title>Genres | V Movies</title>
+    <meta
+      name="description"
+      content="Browse the V Movies catalogue by genre and find films to watch."
+    />
+    <link rel="canonical" href="https://v-movies.example/categories.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="V Movies" />
+    <meta property="og:title" content="Genres | V Movies" />
+    <meta
+      property="og:description"
+      content="Browse the V Movies catalogue by genre and find films to watch."
+    />
+    <meta
+      property="og:url"
+      content="https://v-movies.example/categories.html"
+    />
+    <meta name="twitter:card" content="summary" />
+    <!-- seo:end -->
+    <script>
+      (function () {
+        var genre = new URLSearchParams(window.location.search).get('genre');
+        genre = typeof genre === 'string' ? genre.trim() : '';
+        if (!genre) {
+          return;
+        }
+        var slug = genre
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        if (slug) {
+          window.location.replace('/genre/' + slug + '/');
+        } else {
+          window.location.replace('/404.html');
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/categories.css" />
@@ -57,23 +94,7 @@
         </div>
         <div class="genre-grid" id="genre-grid"></div>
       </section>
-      <section
-        class="categories-movies"
-        id="movies-section"
-        aria-labelledby="movies-heading"
-        hidden
-      >
-        <div class="categories-movies__heading">
-          <h2 id="movies-heading" class="type-headline-md"></h2>
-          <span
-            class="categories-movies__count type-label-md"
-            id="movies-count"
-            hidden
-          ></span>
-        </div>
-        <div class="movie-grid" id="genre-movie-grid"></div>
-        <p class="state-message" id="genre-message" hidden></p>
-      </section>
+      <p class="state-message" id="categories-message" hidden></p>
       <noscript>
         <p class="state-message">
           This site needs JavaScript to browse the catalogue.

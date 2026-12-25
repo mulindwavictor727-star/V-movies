@@ -30,7 +30,7 @@ export function createMovieCard(movie) {
 
   const card = document.createElement('a');
   card.className = 'movie-card';
-  card.href = `movie.html?slug=${encodeURIComponent(movie.slug)}`;
+  card.href = `/movie/${encodeURIComponent(movie.slug)}/`;
 
   const poster = document.createElement('span');
   poster.className = 'movie-card__poster';

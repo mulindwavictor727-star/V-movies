@@ -20,7 +20,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 7   | Categories                    | Slice 3    | in-progress |
 | 8   | Search                        | Slice 4    | in-progress |
 | 9   | About & 404 pages             | Slice 5    | done        |
-| 10  | SEO & discoverability         | Slice 6    | planned     |
+| 10  | SEO & discoverability         | Slice 6    | in-progress |
 | 11  | Responsive & performance pass | Slice 7    | planned     |
 | 12  | Deployment pipeline           | Launch     | planned     |
 | 13  | Content workflow              | Launch     | planned     |
@@ -155,12 +155,19 @@ spec [0009](../specs/0009-about-and-404-pages/index.md) · code in `about.html`,
 
 ## Slice 6: SEO & discoverability
 
-### 10. SEO & discoverability · needs a decision
+### 10. SEO & discoverability · in-progress
 
 Unique titles, meta descriptions, Open Graph tags, canonical URLs, sitemap, robots.txt, and alt text. The open decision is how per movie metadata is delivered on a single static `movie.html` template (for example prerendered variants vs client side injection and what crawlers actually see).
 **Done when:** every page type exposes correct metadata and a sitemap plus robots.txt are served.
 
-- [ ] Design it (spec): `/architect SEO & discoverability`
+- [x] Design it (spec): `/architect SEO & discoverability`
+- [x] Build it: `/develop SEO & discoverability`
+  - [x] SEO generator core: `scripts/generate-seo.mjs`, `SITE_ORIGIN`, managed meta blocks on static pages, `sitemap.xml`, `robots.txt` (AC-1, AC-2, AC-9)
+  - [x] Generated `/movie/<slug>/` pages: full static body, head metadata, JSON-LD, extracted click to load player (AC-1 to AC-6)
+  - [x] Clean URL cutover: `movie.html` and `categories.html` redirects, link updates, `/genre/<name>/` pages (AC-7, AC-8, AC-10)
+  - [x] Regenerate, lint, format, validate, and raw HTML verification pass (AC-1 to AC-11)
+
+spec [0010](../specs/0010-seo-and-discoverability/index.md) · code in `scripts/`, `js/`, `movie/`, `genre/`
 
 ## Slice 7: Responsive & performance pass
 
@@ -197,6 +204,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Trending sophistication**: any ranking beyond the rule decided for the homepage
 - **Localized UI**: the site UI stays English; movie language metadata is already in scope
 - **Movie runtime display**: the schema has no runtime field; showing it needs a spec 0003 extension (from spec 0005)
+- **Branded default OG image**: non movie pages share without an image until a 1200x630 brand asset exists (from spec 0010)
 
 ## Legend
 

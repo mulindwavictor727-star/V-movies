@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "validate": "node scripts/validate-movies.mjs",
+    "seo": "node scripts/generate-seo.mjs",
     "test": "vitest run",
     "prepare": "husky"
   },
