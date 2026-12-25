@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Component Preview | V Movies</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="site-nav__wordmark type-headline-md" href="index.html"
+          ><span>V</span> MOVIES</a
+        >
+        <ul class="site-nav__list">
+          <li>
+            <a class="site-nav__link type-label-md" href="index.html">Home</a>
+          </li>
+          <li>
+            <a class="site-nav__link type-label-md" href="search.html"
+              >Search</a
+            >
+          </li>
+          <li>
+            <a class="site-nav__link type-label-md" href="categories.html"
+              >Genres</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="page" id="main-content">
+      <h1 class="type-display-lg">Component Preview</h1>
+      <p class="type-body-lg">
+        Internal page exercising every shared component. Not linked from
+        navigation.
+      </p>
+
+      <section aria-labelledby="preview-buttons">
+        <h2 id="preview-buttons" class="type-headline-md">Buttons</h2>
+        <p>
+          <a class="btn btn--primary type-label-lg" href="index.html"
+            >Watch Now</a
+          >
+          <button class="btn btn--secondary type-label-lg" type="button">
+            More Details
+          </button>
+          <button class="btn btn--ghost type-label-lg" type="button">
+            Share
+          </button>
+          <button class="btn btn--primary type-label-lg" type="button" disabled>
+            Disabled
+          </button>
+        </p>
+      </section>
+
+      <section aria-labelledby="preview-chips">
+        <h2 id="preview-chips" class="type-headline-md">Chips</h2>
+        <div
+          class="chip-group"
+          role="group"
+          aria-label="Filter by genre example"
+        >
+          <button
+            class="chip chip--active type-label-md"
+            type="button"
+            aria-pressed="true"
+          >
+            All Genres
+          </button>
+          <button class="chip type-label-md" type="button" aria-pressed="false">
+            Drama
+          </button>
+          <button class="chip type-label-md" type="button" aria-pressed="false">
+            Sci-Fi
+          </button>
+          <a class="chip type-label-md" href="categories.html">As links</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="preview-search">
+        <h2 id="preview-search" class="type-headline-md">Search field</h2>
+        <form
+          class="search-field"
+          action="search.html"
+          method="get"
+          role="search"
+        >
+          <label
+            class="search-field__label type-label-md"
+            for="preview-search-q"
+            >Search V MOVIES</label
+          >
+          <div class="search-field__control">
+            <svg
+              class="search-field__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              class="search-field__input type-body-lg"
+              id="preview-search-q"
+              name="q"
+              type="search"
+              placeholder="Search films, genres, or languages..."
+            />
+            <button
+              class="search-field__button btn btn--primary type-label-lg"
+              type="submit"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="preview-cards">
+        <h2 id="preview-cards" class="type-headline-md">Movie cards</h2>
+        <div class="movie-grid">
+          <a class="movie-card" href="movie.html?slug=example-one">
+            <span class="movie-card__poster">
+              <span class="movie-card__poster-fallback type-body-md"
+                >Example One</span
+              >
+              <img
+                class="movie-card__poster-img"
+                src="assets/images/posters/example-one.jpg"
+                alt="Example One poster"
+                width="300"
+                height="450"
+                loading="lazy"
+                onerror="this.classList.add('movie-card__poster-img--hidden')"
+              />
+            </span>
+            <span class="movie-card__body">
+              <span class="movie-card__title type-title-md">Example One</span>
+              <span class="movie-card__meta type-body-sm"
+                >Drama · 2024 · English</span
+              >
+            </span>
+          </a>
+          <a class="movie-card" href="movie.html?slug=example-two">
+            <span class="movie-card__poster">
+              <span class="movie-card__poster-fallback type-body-md"
+                >A Much Longer Example Title That Wraps</span
+              >
+              <img
+                class="movie-card__poster-img"
+                src=""
+                alt="A Much Longer Example Title That Wraps poster"
+                width="300"
+                height="450"
+                loading="lazy"
+                onerror="this.classList.add('movie-card__poster-img--hidden')"
+              />
+            </span>
+            <span class="movie-card__body">
+              <span class="movie-card__title type-title-md"
+                >A Much Longer Example Title That Wraps</span
+              >
+              <span class="movie-card__meta type-body-sm"
+                >Sci-Fi · 2023 · Japanese</span
+              >
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span class="site-footer__wordmark type-title-lg"
+          ><span>V</span> MOVIES</span
+        >
+        <p class="site-footer__tagline type-body-sm">One for all of us.</p>
+      </div>
+    </footer>
+    <script type="module" src="js/navigation.js"></script>
+  </body>
+</html>
