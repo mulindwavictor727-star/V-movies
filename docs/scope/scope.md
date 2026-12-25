@@ -15,7 +15,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 2   | Coding standards & tooling    | Foundation | done        |
 | 3   | Movie catalogue data model    | Foundation | in-progress |
 | 4   | Design system & UI foundation | Foundation | done        |
-| 5   | Catalogue loop & movie page   | Slice 1    | planned     |
+| 5   | Catalogue loop & movie page   | Slice 1    | done        |
 | 6   | Homepage                      | Slice 2    | planned     |
 | 7   | Categories                    | Slice 3    | planned     |
 | 8   | Search                        | Slice 4    | planned     |
@@ -81,7 +81,15 @@ The visual language: dark cinematic theme per the spec (deep navy and black, ele
 The walking skeleton, merged with the first real slice: load `movies.json`, render movie cards from data, and serve `movie.html?slug=...` with title, poster, description, genres, language, year, and a responsive embedded YouTube player with graceful fallback when a video cannot embed.
 **Done when:** one real movie travels JSON → card → details page → playable embed, end to end.
 
-- [ ] Build it: `/develop catalogue loop & movie page`
+- [x] Design it (spec): `/architect catalogue loop & movie page`
+- [x] Build it: `/develop catalogue loop & movie page`
+  - [x] Seed entry, poster asset, and card renderer (AC-1, AC-2)
+  - [x] Catalogue grid on `index.html` with empty and error states (AC-2, AC-8, AC-10)
+  - [x] Movie details render: meta, poster, description, page title, not found and error states (AC-3, AC-7, AC-8, AC-10)
+  - [x] Click to load YouTube player with fallback panel (AC-4, AC-5)
+  - [x] Related movies row and final lint, validate, and browser pass (AC-6, AC-9)
+
+spec [0005](../specs/0005-catalogue-loop-and-movie-page/index.md) · code in `js/`, `css/`, `data/`, `serve.json`
 
 ## Slice 2: Homepage
 
@@ -162,6 +170,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Additional curated collections**: beyond featured, trending, and recently added, as the catalogue grows
 - **Trending sophistication**: any ranking beyond the rule decided for the homepage
 - **Localized UI**: the site UI stays English; movie language metadata is already in scope
+- **Movie runtime display**: the schema has no runtime field; showing it needs a spec 0003 extension (from spec 0005)
 
 ## Legend
 

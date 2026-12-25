@@ -1,1 +1,42 @@
-/* Homepage logic. */
+/* Homepage logic: renders the catalogue grid from data/movies.json. */
+
+import { getAll, hasLoadError } from './data/movies.js';
+import { createMovieCard } from './movie-card.js';
+
+const EMPTY_MESSAGE = 'No movies in the catalogue yet.';
+const ERROR_MESSAGE =
+  'The catalogue could not be loaded. Please try again later.';
+
+function showStateMessage(message, text) {
+  message.hidden = false;
+  message.textContent = text;
+}
+
+async function init() {
+  const grid = document.getElementById('catalogue-grid');
+  const message = document.getElementById('catalogue-message');
+  if (!grid || !message) {
+    return;
+  }
+
+  const movies = await getAll();
+  if (hasLoadError()) {
+    showStateMessage(message, ERROR_MESSAGE);
+    return;
+  }
+  if (movies.length === 0) {
+    showStateMessage(message, EMPTY_MESSAGE);
+    return;
+  }
+
+  const cards = movies
+    .map((movie) => createMovieCard(movie))
+    .filter((card) => card !== null);
+  if (cards.length === 0) {
+    showStateMessage(message, EMPTY_MESSAGE);
+    return;
+  }
+  grid.replaceChildren(...cards);
+}
+
+init();
