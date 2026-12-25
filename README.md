@@ -21,6 +21,16 @@ Then open http://localhost:3000.
 
 Note: opening the HTML files directly in a browser breaks `fetch()` of `data/movies.json`, so the dev server is required for local development.
 
+## Catalogue validation
+
+`data/movies.json` is checked against the schema in `docs/specs/0003-movie-catalogue-data-model/index.md`:
+
+```sh
+npm run validate
+```
+
+The validator also runs automatically on pre commit whenever `data/movies.json` or a file under `assets/images/posters/` is staged, and blocks the commit on any error.
+
 ## Deployment
 
 Vercel static hosting, zero configuration. Push to the production branch and Vercel deploys automatically.

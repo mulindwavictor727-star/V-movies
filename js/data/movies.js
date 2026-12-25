@@ -37,7 +37,9 @@ export async function getBySlug(slug) {
 
 export async function search(query) {
   const movies = await load();
-  const needle = String(query || '').trim().toLowerCase();
+  const needle = String(query || '')
+    .trim()
+    .toLowerCase();
   if (!needle) {
     return movies;
   }
@@ -47,8 +49,11 @@ export async function search(query) {
       movie.originalTitle,
       movie.language,
       movie.translation,
-      ...(Array.isArray(movie.genres) ? movie.genres : [])
-    ].filter(Boolean).join(' ').toLowerCase();
+      ...(Array.isArray(movie.genres) ? movie.genres : []),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
     return haystack.includes(needle);
   });
 }
