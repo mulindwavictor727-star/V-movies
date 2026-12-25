@@ -9,21 +9,21 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## At a glance
 
-| #   | Feature                       | Phase      | Status      |
-| --- | ----------------------------- | ---------- | ----------- |
-| 1   | Stack & architecture          | Foundation | done        |
-| 2   | Coding standards & tooling    | Foundation | in-progress |
-| 3   | Movie catalogue data model    | Foundation | planned     |
-| 4   | Design system & UI foundation | Foundation | planned     |
-| 5   | Catalogue loop & movie page   | Slice 1    | planned     |
-| 6   | Homepage                      | Slice 2    | planned     |
-| 7   | Categories                    | Slice 3    | planned     |
-| 8   | Search                        | Slice 4    | planned     |
-| 9   | About & 404 pages             | Slice 5    | planned     |
-| 10  | SEO & discoverability         | Slice 6    | planned     |
-| 11  | Responsive & performance pass | Slice 7    | planned     |
-| 12  | Deployment pipeline           | Launch     | planned     |
-| 13  | Content workflow              | Launch     | planned     |
+| #   | Feature                       | Phase      | Status  |
+| --- | ----------------------------- | ---------- | ------- |
+| 1   | Stack & architecture          | Foundation | done    |
+| 2   | Coding standards & tooling    | Foundation | done    |
+| 3   | Movie catalogue data model    | Foundation | planned |
+| 4   | Design system & UI foundation | Foundation | planned |
+| 5   | Catalogue loop & movie page   | Slice 1    | planned |
+| 6   | Homepage                      | Slice 2    | planned |
+| 7   | Categories                    | Slice 3    | planned |
+| 8   | Search                        | Slice 4    | planned |
+| 9   | About & 404 pages             | Slice 5    | planned |
+| 10  | SEO & discoverability         | Slice 6    | planned |
+| 11  | Responsive & performance pass | Slice 7    | planned |
+| 12  | Deployment pipeline           | Launch     | planned |
+| 13  | Content workflow              | Launch     | planned |
 
 ## Foundations
 
@@ -42,7 +42,7 @@ spec [0001](../specs/0001-stack-and-architecture/index.md) · code in `.`
 
 Capture conventions into root `AGENTS.md` from the real scaffolded project, then install lint, format, and pre commit enforcement.
 **Done when:** `AGENTS.md` reflects the real stack and lint/format run clean on the scaffold.
-spec [0002](../specs/0002-coding-standards-and-tooling.md) (assumed, owes ratification) · code in `.`
+spec [0002](../specs/0002-coding-standards-and-tooling/index.md) (assumed, owes ratification) · code in `.`
 
 - [x] Capture conventions + tooling choices: `/audit`
 - [x] Install the tooling: `/develop tooling`
