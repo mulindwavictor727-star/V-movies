@@ -1,0 +1,159 @@
+/* Homepage sections: featured hero, genre shortcuts, and the Trending Now
+   and Recently Added rows. Composed from the shared tokens and the movie
+   card poster classes; see assets/stitch_v_movies_platform_mockups/design.md. */
+
+/* Featured hero: cinematic stage per the Stitch home discovery mockup.
+   Mobile shows a 4:3 stage with eyebrow and title overlaid and the details
+   below; desktop widens to 21:9 and js/homepage.js moves the details block
+   inside the overlay so the whole stack sits on the backdrop. */
+.homepage-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-section);
+}
+
+.homepage-hero__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container-lowest);
+}
+
+/* Scrim shades over the backdrop; the side shade is desktop only */
+.homepage-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.homepage-hero__shade--bottom {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-scrim) 55%, transparent),
+    color-mix(in srgb, var(--color-scrim) 15%, transparent) 60%,
+    transparent
+  );
+}
+
+.homepage-hero__shade--side {
+  display: none;
+}
+
+.homepage-hero__overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  max-width: 42rem;
+  padding: var(--space-md);
+}
+
+.homepage-hero__eyebrow {
+  color: var(--color-primary);
+  letter-spacing: 0.1em;
+}
+
+.homepage-hero__title {
+  color: var(--color-on-surface);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.homepage-hero__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.homepage-hero__description {
+  max-width: 65ch;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+}
+
+.homepage-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-xs);
+}
+
+.homepage-hero__meta {
+  color: var(--color-on-surface-variant);
+}
+
+/* Shared wrapper for the chip row and the card rows */
+.homepage-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-section);
+}
+
+/* Horizontal card rows: native scroll with snap, scrollbar hidden.
+   tabindex on the row keeps it keyboard scrollable. */
+.movie-row {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: var(--space-sm);
+}
+
+.movie-row::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-row .movie-card {
+  flex: 0 0 160px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .homepage-hero__stage {
+    aspect-ratio: 21 / 9;
+  }
+
+  .homepage-hero__shade--bottom {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-scrim) 55%, transparent),
+      color-mix(in srgb, var(--color-scrim) 20%, transparent) 50%,
+      transparent
+    );
+  }
+
+  .homepage-hero__shade--side {
+    display: block;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-scrim) 45%, transparent),
+      color-mix(in srgb, var(--color-scrim) 10%, transparent) 50%,
+      transparent
+    );
+  }
+
+  .homepage-hero__overlay {
+    gap: var(--space-md);
+    padding: var(--space-xl);
+  }
+
+  .homepage-hero__actions {
+    column-gap: var(--space-lg);
+  }
+
+  .movie-row .movie-card {
+    flex-basis: 180px;
+  }
+}
