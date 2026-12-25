@@ -7,7 +7,7 @@ _Steps derived from spec 0007 requirements and the scope Done when. `/check veri
 - [ ] Open `categories.html` with no param → first genre alphabetically is selected and its movies render → spec 0007
 - [ ] Open `categories.html?genre=Comedy` (and lowercase `?genre=comedy`) → Comedy Cinema section lists its movies, tile marked selected → spec 0007
 - [ ] A movie with multiple genres appears under each genre → spec 0007
-- [ ] Open `categories.html?genre=Drama` (no such genre) → graceful empty state, no tile selected → spec 0007
+- [ ] Open `categories.html?genre=UnknownGenre` (no such genre) → graceful empty state, no tile selected → spec 0007
 - [ ] Click a genre chip on the homepage → lands on `categories.html?genre=X` with that collection shown → spec 0006 AC-2
 
 ## Commands
