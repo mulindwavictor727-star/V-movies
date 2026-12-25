@@ -235,7 +235,7 @@ function renderMovie(main, movie) {
     );
   }
 
-  const detailsPlayButton = createElement(
+  const detailsPlayButton = createTextElement(
     'button',
     'btn btn--primary type-label-lg movie-details__play',
     'Play Movie',
@@ -248,6 +248,7 @@ function renderMovie(main, movie) {
 
   const state = { mode: 'facade' };
   let ytApiPromise = null;
+  let apiTimeoutId;
 
   function loadYouTubeApi() {
     if (window.YT && window.YT.Player) {
@@ -278,10 +279,18 @@ function renderMovie(main, movie) {
     return ytApiPromise;
   }
 
+  function clearApiTimeout() {
+    if (apiTimeoutId !== undefined) {
+      clearTimeout(apiTimeoutId);
+      apiTimeoutId = undefined;
+    }
+  }
+
   function showFallback() {
     if (state.mode === 'fallback') {
       return;
     }
+    clearApiTimeout();
     state.mode = 'fallback';
     const panel = buildFallbackPanel(movie);
     player.playerBox.replaceChildren(panel);
@@ -289,6 +298,9 @@ function renderMovie(main, movie) {
   }
 
   function mountPlayer(YT) {
+    if (state.mode !== 'loading') {
+      return;
+    }
     const mount = document.createElement('div');
     mount.className = 'movie-player__embed';
     player.playerBox.replaceChildren(mount);
@@ -304,7 +316,10 @@ function renderMovie(main, movie) {
         },
         events: {
           onReady: () => {
-            state.mode = 'playing';
+            clearApiTimeout();
+            if (state.mode === 'loading') {
+              state.mode = 'playing';
+            }
           },
           onError: () => {
             showFallback();
@@ -325,16 +340,10 @@ function renderMovie(main, movie) {
     detailsPlayButton.disabled = true;
     player.status.hidden = false;
 
-    const timeout = new Promise((_, reject) => {
-      setTimeout(
-        () => reject(new Error('YouTube IFrame API timed out')),
-        API_TIMEOUT_MS,
-      );
-    });
+    clearApiTimeout();
+    apiTimeoutId = setTimeout(showFallback, API_TIMEOUT_MS);
 
-    Promise.race([loadYouTubeApi(), timeout])
-      .then(mountPlayer)
-      .catch(showFallback);
+    loadYouTubeApi().then(mountPlayer).catch(showFallback);
   }
 
   player.playButton.addEventListener('click', startPlayer);
