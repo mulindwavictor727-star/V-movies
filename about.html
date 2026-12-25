@@ -6,6 +6,7 @@
     <title>About | V Movies</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/static-pages.css" />
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
@@ -29,12 +30,69 @@
               >Genres</a
             >
           </li>
+          <li>
+            <a
+              class="site-nav__link site-nav__link--active type-label-md"
+              href="about.html"
+              aria-current="page"
+              >About</a
+            >
+          </li>
         </ul>
       </nav>
     </header>
-    <main class="page" id="main-content">
-      <h1 class="type-display-lg">About V Movies</h1>
-      <p class="type-body-lg">One for all of us.</p>
+    <main class="page static-page" id="main-content">
+      <header class="static-hero">
+        <h1 class="type-display-lg">About V Movies</h1>
+        <p class="static-hero__lede type-body-lg">One for all of us.</p>
+      </header>
+      <section class="static-section" aria-labelledby="about-concept">
+        <h2 id="about-concept" class="type-headline-md">What V Movies Is</h2>
+        <p class="type-body-lg">
+          V Movies is a curated movie catalogue for viewers who are tired of
+          guessing. Every film is presented with an accurate title, the original
+          title where one exists, a correct poster, its genres, language,
+          release year, and a short synopsis. You watch straight from the site
+          through an embedded YouTube player, without ever leaving the page.
+        </p>
+      </section>
+      <section class="static-section" aria-labelledby="about-why">
+        <h2 id="about-why" class="type-headline-md">Why It Exists</h2>
+        <p class="type-body-lg">
+          Finding a movie on YouTube usually means wading through misleading
+          titles, wrong thumbnails, thin descriptions, and no real organisation.
+          V Movies exists to fix discovery: a film only joins the catalogue once
+          its identity, source video, artwork, and details have been checked.
+        </p>
+      </section>
+      <section class="static-section" aria-labelledby="about-expect">
+        <h2 id="about-expect" class="type-headline-md">What to Expect</h2>
+        <ul class="static-list">
+          <li class="type-body-lg">
+            Accurate, verified metadata on every movie page.
+          </li>
+          <li class="type-body-lg">
+            Playback embedded on the site, with a fallback link to YouTube when
+            a video cannot play here.
+          </li>
+          <li class="type-body-lg">
+            No accounts, no sign up, and nothing to install. The catalogue is
+            free to browse.
+          </li>
+          <li class="type-body-lg">
+            New films added over time, each following the same verification
+            process.
+          </li>
+        </ul>
+      </section>
+      <div class="static-actions">
+        <a class="btn btn--primary type-label-lg" href="index.html"
+          >Browse the Catalogue</a
+        >
+        <a class="btn btn--ghost type-label-lg" href="search.html"
+          >Search Movies</a
+        >
+      </div>
     </main>
     <footer class="site-footer">
       <div class="site-footer__inner">

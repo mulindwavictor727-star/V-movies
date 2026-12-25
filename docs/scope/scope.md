@@ -19,7 +19,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 6   | Homepage                      | Slice 2    | in-progress |
 | 7   | Categories                    | Slice 3    | in-progress |
 | 8   | Search                        | Slice 4    | in-progress |
-| 9   | About & 404 pages             | Slice 5    | planned     |
+| 9   | About & 404 pages             | Slice 5    | done        |
 | 10  | SEO & discoverability         | Slice 6    | planned     |
 | 11  | Responsive & performance pass | Slice 7    | planned     |
 | 12  | Deployment pipeline           | Launch     | planned     |
@@ -144,7 +144,14 @@ spec [0008](../specs/0008-search/index.md) · code in `js/`, `css/`, `search.htm
 The About page explaining the V Movies concept ("One for all of us.") and a custom 404 page for bad movie slugs and dead links.
 **Done when:** About renders the concept content and any unknown slug or URL lands on the 404 page.
 
-- [ ] Build it: `/develop about & 404 pages`
+- [x] Build it: `/develop about & 404 pages`
+  - [x] About page sections (concept, purpose, expectations) plus catalogue and search actions in `about.html`
+  - [x] 404 page composition: code display, heading, message, and recovery actions in `404.html`
+  - [x] Shared static page styles in `css/static-pages.css` using design tokens only
+  - [x] About link added to site nav on all pages; nav contract updated in `design.md`
+  - [x] Lint, format, validate, and dev server pass on both pages and unknown URLs
+
+spec [0009](../specs/0009-about-and-404-pages/index.md) · code in `about.html`, `404.html`, `css/static-pages.css`
 
 ## Slice 6: SEO & discoverability
 

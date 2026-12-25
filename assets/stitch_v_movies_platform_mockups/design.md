@@ -144,8 +144,8 @@ Visually hidden until `:focus-visible`; each page's `<main>` carries
 
 `<header>` wrapping `<nav aria-label="Primary">`. Wordmark left, links right.
 Default links: Home (`index.html`), Search (`search.html`), Genres
-(`categories.html`). Set `aria-current="page"` and `.site-nav__link--active`
-on the current page's link in static markup.
+(`categories.html`), About (`about.html`). Set `aria-current="page"` and
+`.site-nav__link--active` on the current page's link in static markup.
 
 ```html
 <header class="site-header">
@@ -169,6 +169,9 @@ on the current page's link in static markup.
         <a class="site-nav__link type-label-md" href="categories.html"
           >Genres</a
         >
+      </li>
+      <li>
+        <a class="site-nav__link type-label-md" href="about.html">About</a>
       </li>
     </ul>
   </nav>
