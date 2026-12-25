@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+.vscode/
+.idea/
+*.swp
+*~
+stitch_v_movies_platform_mockups.zip
+stitch_v_movies_platform_mockups/
+assets/stitch_v_movies_platform_mockups/

@@ -1,0 +1,16 @@
+{
+  "name": "v-movies",
+  "version": "0.1.0",
+  "private": true,
+  "description": "V Movies: a static, YouTube powered movie discovery site.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "serve . --no-clipboard",
+    "start": "serve . --no-clipboard"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

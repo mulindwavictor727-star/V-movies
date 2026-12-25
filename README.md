@@ -1,0 +1,26 @@
+# V Movies
+
+One for all of us.
+
+A static, YouTube powered movie discovery site. Viewers browse a curated catalogue with accurate titles, posters, genres, and descriptions, and watch embedded YouTube videos without leaving the site.
+
+## Stack
+
+Zero build vanilla static site: HTML5, CSS3, and ES module JavaScript. No framework, no backend, no database. The movie catalogue lives in `data/movies.json` and is loaded by `js/data/movies.js`. There is no build step; files are authored and deployed exactly as written.
+
+## Development
+
+Requires Node.js 18 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+Note: opening the HTML files directly in a browser breaks `fetch()` of `data/movies.json`, so the dev server is required for local development.
+
+## Deployment
+
+Vercel static hosting, zero configuration. Push to the production branch and Vercel deploys automatically.
