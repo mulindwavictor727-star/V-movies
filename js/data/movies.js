@@ -212,27 +212,104 @@ export async function getBySlug(slug) {
   return movies.find((movie) => movie.slug === slug) || null;
 }
 
+/**
+ * Normalizes text for search matching: NFD decomposition, combining marks
+ * stripped, lowercased. Folds case and diacritics; punctuation stays literal.
+ * @param {unknown} value - Raw field or query value.
+ * @returns {string} Normalized searchable text.
+ */
+function normalizeSearchText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase();
+}
+
+/**
+ * Splits a query into normalized search terms on whitespace.
+ * @param {unknown} query - Raw query text.
+ * @returns {string[]} Nonempty normalized terms; empty for blank queries.
+ */
+function searchTerms(query) {
+  return normalizeSearchText(query).split(/\s+/).filter(Boolean);
+}
+
+/**
+ * Precomputes the normalized searchable fields of one movie: title and
+ * originalTitle (tier 1), each genres entry (tier 2), language and
+ * translation (tier 3), plus all of them joined for the substring test.
+ * @param {object} movie - A movie object from the catalogue.
+ * @returns {{ titleFields: string[], genreFields: string[], combined: string }} Normalized field groups.
+ */
+function movieSearchFields(movie) {
+  const strings = (value) => (typeof value === 'string' ? [value] : []);
+  const titleFields = [movie.title, movie.originalTitle]
+    .flatMap(strings)
+    .map(normalizeSearchText);
+  const genreFields = (Array.isArray(movie.genres) ? movie.genres : [])
+    .flatMap(strings)
+    .map(normalizeSearchText);
+  const languageFields = [movie.language, movie.translation]
+    .flatMap(strings)
+    .map(normalizeSearchText);
+  const combined = [...titleFields, ...genreFields, ...languageFields].join(
+    ' ',
+  );
+  return { titleFields, genreFields, languageFields, combined };
+}
+
+/**
+ * Scores one term against a movie's normalized fields: 1 for title or
+ * originalTitle, 2 for any genres entry, 3 for language or translation.
+ * A term that only matches across a field boundary in the joined text
+ * shares the weakest tier.
+ * @param {string} term - Normalized query term.
+ * @param {{ titleFields: string[], genreFields: string[], languageFields: string[] }} fields - Normalized field groups.
+ * @returns {number} Relevance tier, lower is stronger.
+ */
+function termTier(term, fields) {
+  if (fields.titleFields.some((field) => field.includes(term))) {
+    return 1;
+  }
+  if (fields.genreFields.some((field) => field.includes(term))) {
+    return 2;
+  }
+  return 3;
+}
+
+/**
+ * Searches the catalogue by free text. The query splits on whitespace and
+ * every term must appear as a substring of the movie's combined normalized
+ * searchable text (title, originalTitle, genres, language, translation).
+ * Results sort by relevance tier ascending, then catalogue file order; a
+ * movie's tier is the weakest tier any single term needed.
+ * @param {string} query - Free text query.
+ * @returns {Promise<object[]>} Matching movies; empty for blank queries and on load failure.
+ */
 export async function search(query) {
   const movies = await load();
-  const needle = String(query || '')
-    .trim()
-    .toLowerCase();
-  if (!needle) {
-    return movies;
+  const terms = searchTerms(query);
+  if (terms.length === 0) {
+    return [];
   }
-  return movies.filter((movie) => {
-    const haystack = [
-      movie.title,
-      movie.originalTitle,
-      movie.language,
-      movie.translation,
-      ...(Array.isArray(movie.genres) ? movie.genres : []),
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    return haystack.includes(needle);
-  });
+  return movies
+    .map((movie, index) => ({
+      movie,
+      index,
+      fields: movie ? movieSearchFields(movie) : undefined,
+    }))
+    .filter(
+      (entry) =>
+        entry.fields &&
+        terms.every((term) => entry.fields.combined.includes(term)),
+    )
+    .map((entry) => ({
+      movie: entry.movie,
+      index: entry.index,
+      tier: Math.max(...terms.map((term) => termTier(term, entry.fields))),
+    }))
+    .sort((a, b) => a.tier - b.tier || a.index - b.index)
+    .map((entry) => entry.movie);
 }
 
 export function hasLoadError() {

@@ -38,6 +38,24 @@
   }
 }
 
+/* Below the 480px breakpoint: stack the search field buttons under the
+   input so the query keeps readable room next to the icon padding.
+   The icon pins to the input row's vertical center (input is 58px tall:
+   16px padding + 24px line + 2px border, icon is 20px). */
+@media (max-width: 479px) {
+  .search-field__control {
+    flex-wrap: wrap;
+  }
+
+  .search-field__input {
+    flex: 1 1 100%;
+  }
+
+  .search-field__icon {
+    top: 19px;
+  }
+}
+
 /* 480px: roomier navigation on larger phones */
 @media (min-width: 480px) {
   .site-nav__list {

@@ -238,7 +238,8 @@
   border-color: var(--color-primary);
 }
 
-.search-field__button {
+.search-field__button,
+.search-field__clear {
   flex-shrink: 0;
 }
 

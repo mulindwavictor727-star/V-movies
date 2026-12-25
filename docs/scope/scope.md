@@ -18,7 +18,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 5   | Catalogue loop & movie page   | Slice 1    | done        |
 | 6   | Homepage                      | Slice 2    | in-progress |
 | 7   | Categories                    | Slice 3    | in-progress |
-| 8   | Search                        | Slice 4    | planned     |
+| 8   | Search                        | Slice 4    | in-progress |
 | 9   | About & 404 pages             | Slice 5    | planned     |
 | 10  | SEO & discoverability         | Slice 6    | planned     |
 | 11  | Responsive & performance pass | Slice 7    | planned     |
@@ -123,12 +123,19 @@ spec [0007](../specs/0007-categories/index.md) (assumed, owes ratification) · c
 
 ## Slice 4: Search
 
-### 8. Search · needs a decision
+### 8. Search · in-progress
 
 Client side search across titles, original titles, genres, and language with results updating without a backend. Matching rules, ranking, and empty state behavior need deciding.
 **Done when:** a query returns matching movies live, results link to movie pages, and no matches shows a useful message.
 
-- [ ] Design it (spec): `/architect search`
+- [x] Design it (spec): `/architect search`
+- [x] Build it: `/develop search`
+  - [x] Catalogue matcher: normalized all terms substring matching with relevance tiers in `js/data/movies.js` (AC-2, AC-3)
+  - [x] Search page states (results, prompt, no matches, error) with live `?q=` sync, count line, and clear control (AC-1, AC-4 to AC-9)
+  - [x] Homepage dedicated search section with GET form to `search.html` (AC-10)
+  - [x] Lint, format, validate, and browser pass over all states and the no JavaScript fallback (AC-1 to AC-10)
+
+spec [0008](../specs/0008-search/index.md) · code in `js/`, `css/`, `search.html`, `index.html`
 
 ## Slice 5: About & 404 pages
 
