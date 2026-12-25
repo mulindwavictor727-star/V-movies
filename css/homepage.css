@@ -92,6 +92,11 @@
   color: var(--color-on-surface-variant);
 }
 
+/* Dedicated search section: keep the field from stretching edge to edge */
+#search-section .search-field {
+  max-width: 40rem;
+}
+
 /* Shared wrapper for the chip row and the card rows */
 .homepage-section {
   display: flex;

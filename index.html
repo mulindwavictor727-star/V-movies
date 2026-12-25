@@ -105,6 +105,49 @@
       </section>
       <section
         class="homepage-section"
+        id="search-section"
+        aria-labelledby="search-heading"
+      >
+        <h2 id="search-heading" class="type-headline-md">Search</h2>
+        <form
+          class="search-field"
+          action="search.html"
+          method="get"
+          role="search"
+        >
+          <label class="search-field__label type-label-md" for="homepage-search"
+            >Search the catalogue</label
+          >
+          <div class="search-field__control">
+            <svg
+              class="search-field__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              class="search-field__input type-body-lg"
+              id="homepage-search"
+              name="q"
+              type="search"
+              placeholder="Search films, genres, or languages..."
+            />
+            <button
+              class="search-field__button btn btn--primary type-label-lg"
+              type="submit"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+      </section>
+      <section
+        class="homepage-section"
         id="genres-section"
         aria-labelledby="genres-heading"
         hidden
