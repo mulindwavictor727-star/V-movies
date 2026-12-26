@@ -2,27 +2,6 @@
    and Recently Added rows. Composed from the shared tokens and the movie
    card poster classes; see assets/stitch_v_movies_platform_mockups/design.md. */
 
-/* Ambient particle flow field (js/flow-field.js): sits behind all page
-   content as a cinematic backdrop. The main element needs positioning so
-   the negative z-index canvas stays above the page background. */
-.page {
-  position: relative;
-}
-
-.flow-field {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.flow-field canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 /* Featured hero: cinematic stage per the Stitch home discovery mockup.
    Mobile shows a 4:3 stage with eyebrow and title overlaid and the details
    below; desktop widens to 21:9 and js/homepage.js moves the details block

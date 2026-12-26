@@ -13,17 +13,17 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | --- | ----------------------------- | ---------- | ----------- |
 | 1   | Stack & architecture          | Foundation | done        |
 | 2   | Coding standards & tooling    | Foundation | done        |
-| 3   | Movie catalogue data model    | Foundation | in-progress |
+| 3   | Movie catalogue data model    | Foundation | done        |
 | 4   | Design system & UI foundation | Foundation | done        |
 | 5   | Catalogue loop & movie page   | Slice 1    | done        |
-| 6   | Homepage                      | Slice 2    | in-progress |
-| 7   | Categories                    | Slice 3    | in-progress |
-| 8   | Search                        | Slice 4    | in-progress |
+| 6   | Homepage                      | Slice 2    | done        |
+| 7   | Categories                    | Slice 3    | done        |
+| 8   | Search                        | Slice 4    | done        |
 | 9   | About & 404 pages             | Slice 5    | done        |
-| 10  | SEO & discoverability         | Slice 6    | in-progress |
+| 10  | SEO & discoverability         | Slice 6    | done        |
 | 11  | Responsive & performance pass | Slice 7    | done        |
-| 12  | Deployment pipeline           | Launch     | in-progress |
-| 13  | Content workflow              | Launch     | planned     |
+| 12  | Deployment pipeline           | Launch     | done        |
+| 13  | Content workflow              | Launch     | in-progress |
 
 ## Foundations
 
@@ -93,7 +93,7 @@ spec [0005](../specs/0005-catalogue-loop-and-movie-page/index.md) · code in `js
 
 ## Slice 2: Homepage
 
-### 6. Homepage · in-progress
+### 6. Homepage
 
 The main discovery page: featured movie hero with Watch and More Details actions, genre shortcuts, Trending Now row, Recently Added sorted by date, and the catalogue grid kept below. Featured and trending come from the `featured` and `trending` flags; the hero falls back to newest `dateAdded` when nothing is flagged.
 **Done when:** every section renders from real catalogue data, featured and trending follow the decided rule, and empty states look intentional.
@@ -109,7 +109,7 @@ spec [0006](../specs/0006-homepage/index.md) · code in `js/`, `css/`, `index.ht
 
 ## Slice 3: Categories
 
-### 7. Categories · in-progress
+### 7. Categories
 
 Genre listing page where picking a genre shows its movies; multi genre movies appear under each of their genres.
 **Done when:** every genre in the catalogue lists its movies and unknown genres show a graceful empty state.
@@ -123,7 +123,7 @@ spec [0007](../specs/0007-categories/index.md) (assumed, owes ratification) · c
 
 ## Slice 4: Search
 
-### 8. Search · in-progress
+### 8. Search
 
 Client side search across titles, original titles, genres, and language with results updating without a backend. Matching rules, ranking, and empty state behavior need deciding.
 **Done when:** a query returns matching movies live, results link to movie pages, and no matches shows a useful message.
@@ -155,7 +155,7 @@ spec [0009](../specs/0009-about-and-404-pages/index.md) · code in `about.html`,
 
 ## Slice 6: SEO & discoverability
 
-### 10. SEO & discoverability · in-progress
+### 10. SEO & discoverability
 
 Unique titles, meta descriptions, Open Graph tags, canonical URLs, sitemap, robots.txt, and alt text. The open decision is how per movie metadata is delivered on a single static `movie.html` template (for example prerendered variants vs client side injection and what crawlers actually see).
 **Done when:** every page type exposes correct metadata and a sitemap plus robots.txt are served.
@@ -186,7 +186,7 @@ spec none (verification pass over specs 0004 to 0010) · code in `css/`, `js/`, 
 
 ## Launch
 
-### 12. Deployment pipeline · in-progress
+### 12. Deployment pipeline
 
 GitHub repository for the source, Vercel connected to the production branch so every push deploys automatically, and a clean deploy of the static site.
 **Done when:** pushing to the production branch produces a live Vercel deployment of the site.
@@ -195,16 +195,22 @@ GitHub repository for the source, Vercel connected to the production branch so e
   - [x] Full site promoted to `main` via PR #12; Vercel production deploy reported success on the merge commit
   - [x] CI workflow (`.github/workflows/ci.yml`): lint, format, validate, tests, SEO drift check on pushes to `main`/`dev` and PRs
   - [x] `.vercel/` ignored; README documents the `feat` to `dev` to `main` flow
-  - [ ] Engineer confirms the production URL serves the site (deployments sit behind Vercel SSO protection)
+  - [x] Engineer confirmed the production URL serves the site publicly (canonical domain fix shipped via PRs #16 and #17)
 
 spec none (builds on spec 0001 hosting decision) · code in `.github/`, `README.md`
 
-### 13. Content workflow · needs a decision
+### 13. Content workflow · in-progress
 
 The repeatable process for adding movies: verify the YouTube source, extract the video ID, gather poster art with proper rights, write the JSON entry, validate, dedupe, commit, and let Vercel deploy. Includes how poster assets are sourced and licensed.
 **Done when:** adding one real verified movie follows the documented workflow end to end with no invented information.
 
-- [ ] Design it (spec): `/architect content workflow`
+- [x] Design it (spec): `/architect content workflow`
+- [ ] Build it: `/develop content workflow`
+  - [ ] Draft the add path runbook: verification, sourcing, poster, entry, gates, PR flow (AC-1, AC-3 to AC-8)
+  - [ ] Prove it on one real verified movie end to end (AC-9)
+  - [ ] Complete edit, remove, and dead video paths plus the reusable checklist and README link (AC-1, AC-2, AC-8)
+
+spec [0012](../specs/0012-content-workflow.md)
 
 ## Deferred
 
@@ -217,6 +223,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Localized UI**: the site UI stays English; movie language metadata is already in scope
 - **Movie runtime display**: the schema has no runtime field; showing it needs a spec 0003 extension (from spec 0005)
 - **Branded default OG image**: non movie pages share without an image until a 1200x630 brand asset exists (from spec 0010)
+- **Content workflow helper script**: automate the runbook's mechanical steps (slug, ID extraction, entry scaffold) if manual additions become frequent enough to hurt (from spec 0012)
 
 ## Legend
 

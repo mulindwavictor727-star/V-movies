@@ -1,6 +1,28 @@
 /* Shared components: skip link, site navigation, buttons, chips,
    search field, footer, movie card. Contract: assets/stitch_v_movies_platform_mockups/design.md */
 
+/* Ambient particle flow field (js/flow-field.js, mounted by
+   js/navigation.js on every page): sits behind all page content as a
+   cinematic backdrop. The main element needs positioning so the negative
+   z-index canvas stays above the page background. */
+.page {
+  position: relative;
+}
+
+.flow-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flow-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Skip link: visually hidden until focused */
 .skip-link {
   position: absolute;
