@@ -22,7 +22,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 9   | About & 404 pages             | Slice 5    | done        |
 | 10  | SEO & discoverability         | Slice 6    | in-progress |
 | 11  | Responsive & performance pass | Slice 7    | done        |
-| 12  | Deployment pipeline           | Launch     | planned     |
+| 12  | Deployment pipeline           | Launch     | in-progress |
 | 13  | Content workflow              | Launch     | planned     |
 
 ## Foundations
@@ -186,12 +186,18 @@ spec none (verification pass over specs 0004 to 0010) · code in `css/`, `js/`, 
 
 ## Launch
 
-### 12. Deployment pipeline
+### 12. Deployment pipeline · in-progress
 
 GitHub repository for the source, Vercel connected to the production branch so every push deploys automatically, and a clean deploy of the static site.
 **Done when:** pushing to the production branch produces a live Vercel deployment of the site.
 
-- [ ] Build it: `/develop deployment pipeline`
+- [x] Build it: `/develop deployment pipeline`
+  - [x] Full site promoted to `main` via PR #12; Vercel production deploy reported success on the merge commit
+  - [x] CI workflow (`.github/workflows/ci.yml`): lint, format, validate, tests, SEO drift check on pushes to `main`/`dev` and PRs
+  - [x] `.vercel/` ignored; README documents the `feat` to `dev` to `main` flow
+  - [ ] Engineer confirms the production URL serves the site (deployments sit behind Vercel SSO protection)
+
+spec none (builds on spec 0001 hosting decision) · code in `.github/`, `README.md`
 
 ### 13. Content workflow · needs a decision
 
