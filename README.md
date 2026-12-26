@@ -31,6 +31,10 @@ npm run validate
 
 The validator also runs automatically on pre commit whenever `data/movies.json` or a file under `assets/images/posters/` is staged, and blocks the commit on any error.
 
+## Adding movies
+
+Growing the catalogue is a documented process: pick a film, verify its YouTube upload, source facts and poster art, write the entry, and land it through the validate, SEO, and pull request gates. Follow [docs/content-workflow.md](docs/content-workflow.md) for the full runbook.
+
 ## Deployment
 
 Vercel static hosting, zero configuration. The GitHub repository is connected to a Vercel project: every push to `main` produces a production deploy, and pushes to other branches produce preview deploys.

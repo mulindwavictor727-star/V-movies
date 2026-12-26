@@ -7,14 +7,6 @@
 
 This spec defines the repeatable process for growing the catalogue: how to pick a movie, verify its YouTube source, source facts and poster art with a clear rights rule, write the JSON entry, and land it through the existing validate, SEO, and pull request gates. The deliverable is a runbook at `docs/content-workflow.md` plus one real movie added end to end as proof. It turns "add a movie" from a memory exercise into a checklist anyone can follow without inventing information.
 
-## Context
-
-The catalogue in `data/movies.json` is the product. Every page on the site renders from it, and spec 0003 already fixes the entry shape and the validator that enforces it at commit time. Spec 0010 adds a second gate: generated movie, genre, and sitemap pages must be regenerated with `npm run seo` and committed, and CI fails the push if they drift. What does not exist yet is the human process that feeds those gates: where a candidate movie comes from, what counts as a verified YouTube upload, which source facts may be taken from, what poster art is acceptable under copyright, and how a finished entry travels from a JSON edit to a live deploy.
-
-The forces shaping this decision are accuracy and rights. The scope's done condition is explicit: adding one real verified movie must follow the documented workflow with no invented information. Poster art is the sharpest edge, because the site hosts image files locally and republishing studio art without a license is a real exposure, while the YouTube powered catalogue makes the video's own thumbnail a tempting but legally murkier fallback. The maintainer is a solo operator, so the workflow must be cheap enough to actually repeat, which argues against tooling that costs more to build and maintain than it saves.
-
-The consequence of not deciding is that the first few additions set the de facto standard by accident, provenance is never recorded, and a rights or accuracy mistake is discovered only after it is live and indexed.
-
 ## Requirements
 
 **User stories**:
@@ -35,50 +27,6 @@ The consequence of not deciding is that the first few additions set the de facto
 - **AC-7**: The runbook requires `npm run validate` then `npm run seo` before commit, in that order, requires generated `movie/`, `genre/`, `sitemap.xml`, and `robots.txt` changes to be committed in the same pull request, and routes all catalogue changes through a `feat/movie-<slug>` branch and a pull request into `dev`, with `dev` merged to `main` for the production deploy.
 - **AC-8**: The runbook includes a reusable checklist covering one full addition, documents the reactive response to a video that later becomes unavailable (replace `youtubeId` with a freshly verified comparable upload when one exists and embeds, otherwise remove the entry), and states that `dateAdded` is the UTC date the entry is authored.
 - **AC-9**: One real verified movie is added by following the runbook end to end and is left in the catalogue on a merged or open pull request, proving the workflow on real data.
-
-## Options considered
-
-### Option 1: Documented runbook only
-
-A markdown runbook at `docs/content-workflow.md` that a human follows step by step, with the existing validator, SEO generator, lint-staged hook, and CI as the enforcement. No new code.
-
-**Pros**:
-
-- Zero new maintenance surface; the process is the artifact and it cannot drift from itself.
-- Matches the Prototype workflow tier and the solo maintainer reality; every step is already a real command or a real judgment call.
-- Fastest path to the scope's done condition, which is a documented process proven once.
-
-**Cons**:
-
-- Nothing mechanically prevents skipping a step; discipline lives in the checklist and review.
-- Repetitive mechanical work (slug derivation, ID extraction, entry scaffolding) stays manual.
-
-### Option 2: Runbook plus helper script
-
-The runbook plus a small Node script that scaffolds a JSON entry from a YouTube URL and title, extracts the video ID, and runs the gates.
-
-**Pros**:
-
-- Removes the most error prone manual steps (ID extraction, JSON shape, kebab case slug).
-- The script can encode the schema rules as it writes, catching mistakes before the validator runs.
-
-**Cons**:
-
-- New code to build, test, and keep in sync with spec 0003 whenever the schema evolves.
-- Solves the cheap part of the workflow; verification, poster rights, and description quality stay manual anyway.
-
-### Option 3: Script first automation
-
-A script that takes a movie name, finds the video, downloads and normalizes the poster, writes the entry, and runs all gates, with the human only approving the result.
-
-**Pros**:
-
-- Maximum repeatability and minimum per movie effort at scale.
-
-**Cons**:
-
-- Video discovery and poster rights are exactly the steps that need human judgment; automating them invites silent wrong answers (hallucinated matches, rights violations).
-- Largest build and maintenance cost for a catalogue that grows a few titles at a time; premature for the actual volume.
 
 ## Decision
 

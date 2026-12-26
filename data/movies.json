@@ -28,5 +28,20 @@
     "featured": false,
     "trending": false,
     "dateAdded": "2026-12-25"
+  },
+  {
+    "slug": "matilda-1996",
+    "title": "Matilda",
+    "originalTitle": "Matilda",
+    "description": "Matilda Wormwood is a brilliant, book-loving young girl who is ignored and mistreated by her neglectful parents, Harry and Zinnia. When she finally starts school, she finds support in her kind teacher, Miss Honey, while clashing with the cruel, tyrannical headmistress, Miss Trunchbull. As school and home pressures mount, Matilda discovers she has telekinetic powers and uses them—alongside her wit—to protect her classmates and stand up to the adults around her.",
+    "genres": ["Comedy"],
+    "language": "English",
+    "translation": "Translated",
+    "year": 1996,
+    "youtubeId": "gFOf48FNHxI",
+    "poster": "assets/images/posters/matilda-1996.jpg",
+    "featured": true,
+    "trending": false,
+    "dateAdded": "2026-12-26"
   }
 ]

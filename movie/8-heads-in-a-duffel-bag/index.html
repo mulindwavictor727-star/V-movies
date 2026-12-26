@@ -61,6 +61,14 @@
         "sameAs": "https://www.youtube.com/watch?v=htgQ17zgEtw"
       }
     </script>
+    <script>
+      window.va =
+        window.va ||
+        function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -175,6 +183,39 @@
             </button>
           </div>
         </div>
+        <section class="movie-related" aria-labelledby="related-heading">
+          <h2
+            id="related-heading"
+            class="type-headline-md movie-related__heading"
+          >
+            Related movies
+          </h2>
+          <div class="movie-grid">
+            <a class="movie-card" href="/movie/matilda-1996/">
+              <span class="movie-card__poster">
+                <span class="movie-card__poster-fallback type-body-md"
+                  >Matilda</span
+                >
+                <img
+                  class="movie-card__poster-img"
+                  src="/assets/images/posters/matilda-1996.jpg"
+                  alt="Matilda poster"
+                  width="300"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('movie-card__poster-img--hidden')"
+                />
+              </span>
+              <span class="movie-card__body">
+                <span class="movie-card__title type-title-md">Matilda</span>
+                <span class="movie-card__meta type-body-sm"
+                  >Comedy · 1996 · English</span
+                >
+              </span>
+            </a>
+          </div>
+        </section>
       </div>
     </main>
     <footer class="site-footer">
