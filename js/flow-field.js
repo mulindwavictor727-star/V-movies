@@ -1,0 +1,203 @@
+/* Ambient particle flow field: a canvas backdrop of drifting particles
+ * with mouse repulsion and fading trails. Vanilla port of the React
+ * NeuralBackground component, recoloured to the Editorial Cinema tokens.
+ * Mount with mountFlowField(); it returns a destroy function. */
+
+const PARTICLE_SIZE = 1.5;
+const FLOW_SCALE = 0.005;
+const FLOW_FORCE = 0.2;
+const MOUSE_RADIUS = 150;
+const MOUSE_FORCE = 0.05;
+const FRICTION = 0.95;
+const MIN_LIFE = 100;
+const LIFE_RANGE = 200;
+
+const DEFAULTS = {
+  trailOpacity: 0.15,
+  particleCount: 240,
+  speed: 0.6,
+};
+
+/**
+ * Resolves a CSS custom property to a computed color, with a fallback.
+ * @param {string} name - Custom property name, e.g. '--color-primary'.
+ * @param {string} fallback - Color used when the token is missing.
+ * @returns {string} A CSS color string the canvas accepts.
+ */
+function tokenColor(name, fallback) {
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+  return value || fallback;
+}
+
+/**
+ * Creates one flow field particle.
+ * @param {number} width - Container width in CSS pixels.
+ * @param {number} height - Container height in CSS pixels.
+ * @returns {object} Particle state plus update/draw/reset methods.
+ */
+function createParticle(width, height) {
+  const particle = {
+    x: 0,
+    y: 0,
+    vx: 0,
+    vy: 0,
+    age: 0,
+    life: MIN_LIFE,
+    reset() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = 0;
+      this.vy = 0;
+      this.age = 0;
+      this.life = Math.random() * LIFE_RANGE + MIN_LIFE;
+    },
+    update(state) {
+      const angle =
+        (Math.cos(this.x * FLOW_SCALE) + Math.sin(this.y * FLOW_SCALE)) *
+        Math.PI;
+
+      this.vx += Math.cos(angle) * FLOW_FORCE * state.speed;
+      this.vy += Math.sin(angle) * FLOW_FORCE * state.speed;
+
+      const dx = state.mouse.x - this.x;
+      const dy = state.mouse.y - this.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < MOUSE_RADIUS && distance > 0) {
+        const force = ((MOUSE_RADIUS - distance) / MOUSE_RADIUS) * MOUSE_FORCE;
+        this.vx -= dx * force;
+        this.vy -= dy * force;
+      }
+
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vx *= FRICTION;
+      this.vy *= FRICTION;
+
+      this.age += 1;
+      if (this.age > this.life) {
+        this.reset();
+      }
+
+      if (this.x < 0) this.x = width;
+      if (this.x > width) this.x = 0;
+      if (this.y < 0) this.y = height;
+      if (this.y > height) this.y = 0;
+    },
+    draw(context, state) {
+      const alpha = 1 - Math.abs(this.age / this.life - 0.5) * 2;
+      context.globalAlpha = Math.max(alpha, 0);
+      context.fillStyle = state.color;
+      context.fillRect(this.x, this.y, PARTICLE_SIZE, PARTICLE_SIZE);
+    },
+  };
+  particle.reset();
+  return particle;
+}
+
+/**
+ * Mounts an ambient particle flow field inside a container element.
+ * The container is positioned by CSS; the canvas fills it absolutely.
+ * Honors prefers-reduced-motion by painting a single static frame.
+ * @param {HTMLElement} container - Element the canvas mounts into.
+ * @param {object} [options] - Tuning options.
+ * @param {string} [options.color] - Particle color. Defaults to --color-primary.
+ * @param {string} [options.fadeColor] - Trail fade color. Defaults to --color-background.
+ * @param {number} [options.trailOpacity] - Fade alpha per frame, 0-1. Default 0.15.
+ * @param {number} [options.particleCount] - Particle count. Default 240.
+ * @param {number} [options.speed] - Speed multiplier. Default 0.6.
+ * @returns {() => void} Destroy function that stops the animation and removes the canvas.
+ */
+export function mountFlowField(container, options = {}) {
+  const trailOpacity = options.trailOpacity ?? DEFAULTS.trailOpacity;
+  const particleCount = options.particleCount ?? DEFAULTS.particleCount;
+  const speed = options.speed ?? DEFAULTS.speed;
+  const color = options.color ?? tokenColor('--color-primary', '#e5c483');
+  const fadeColor =
+    options.fadeColor ?? tokenColor('--color-background', '#121316');
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'flow-field';
+  wrapper.setAttribute('aria-hidden', 'true');
+  const canvas = document.createElement('canvas');
+  wrapper.append(canvas);
+  container.append(wrapper);
+
+  const context = canvas.getContext('2d');
+  if (!context) {
+    wrapper.remove();
+    return () => {};
+  }
+
+  const state = {
+    width: 0,
+    height: 0,
+    color,
+    speed,
+    mouse: { x: -1000, y: -1000 },
+  };
+  let particles = [];
+  let animationFrameId = 0;
+
+  const resize = () => {
+    const dpr = window.devicePixelRatio || 1;
+    state.width = container.clientWidth;
+    state.height = container.clientHeight;
+    canvas.width = Math.round(state.width * dpr);
+    canvas.height = Math.round(state.height * dpr);
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    particles = Array.from({ length: particleCount }, () =>
+      createParticle(state.width, state.height),
+    );
+  };
+
+  const paint = () => {
+    context.globalAlpha = trailOpacity;
+    context.fillStyle = fadeColor;
+    context.fillRect(0, 0, state.width, state.height);
+    for (const particle of particles) {
+      particle.update(state);
+      particle.draw(context, state);
+    }
+  };
+
+  const animate = () => {
+    paint();
+    animationFrameId = requestAnimationFrame(animate);
+  };
+
+  const handleMouseMove = (event) => {
+    const rect = canvas.getBoundingClientRect();
+    state.mouse.x = event.clientX - rect.left;
+    state.mouse.y = event.clientY - rect.top;
+  };
+  const handleMouseLeave = () => {
+    state.mouse.x = -1000;
+    state.mouse.y = -1000;
+  };
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches;
+
+  resize();
+  if (reducedMotion) {
+    paint();
+  } else {
+    animate();
+  }
+
+  const observer = new ResizeObserver(resize);
+  observer.observe(container);
+  container.addEventListener('mousemove', handleMouseMove);
+  container.addEventListener('mouseleave', handleMouseLeave);
+
+  return () => {
+    observer.disconnect();
+    container.removeEventListener('mousemove', handleMouseMove);
+    container.removeEventListener('mouseleave', handleMouseLeave);
+    cancelAnimationFrame(animationFrameId);
+    wrapper.remove();
+  };
+}
