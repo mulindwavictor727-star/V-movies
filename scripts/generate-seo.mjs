@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import prettier from 'prettier';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_ORIGIN = 'https://v-movies.example';
+const SITE_ORIGIN = 'https://v-movies-iota.vercel.app';
 
 const SEO_START = '<!-- seo:start -->';
 const SEO_END = '<!-- seo:end -->';
