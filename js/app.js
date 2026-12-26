@@ -3,6 +3,7 @@
 import { getAll, hasLoadError } from './data/movies.js';
 import { createMovieCard } from './movie-card.js';
 import { renderHomepageSections } from './homepage.js';
+import { mountFlowField } from './flow-field.js';
 
 const EMPTY_MESSAGE = 'No movies in the catalogue yet.';
 const ERROR_MESSAGE =
@@ -21,6 +22,20 @@ async function init() {
   }
 
   await renderHomepageSections();
+
+  /* Mount after load so the canvas raster never competes with the hero
+     image for the critical rendering path. */
+  const mountField = () => {
+    const main = document.getElementById('main-content');
+    if (main) {
+      mountFlowField(main);
+    }
+  };
+  if (document.readyState === 'complete') {
+    mountField();
+  } else {
+    window.addEventListener('load', mountField, { once: true });
+  }
 
   const movies = await getAll();
   if (hasLoadError()) {

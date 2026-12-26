@@ -37,6 +37,20 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- seo:end -->
+    <link
+      rel="preload"
+      href="/assets/fonts/playfair-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/raleway.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/movie.css" />
@@ -99,7 +113,8 @@
                 alt="Ghost Rider: Spirit of Vengeance poster"
                 width="300"
                 height="450"
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
                 decoding="async"
                 onerror="this.classList.add('movie-player__poster--hidden')"
               />
