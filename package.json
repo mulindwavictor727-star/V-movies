@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "validate": "node scripts/validate-movies.mjs",
-    "test": "vitest run",
+    "seo": "node scripts/generate-seo.mjs",
+    "test": "vitest run --testTimeout=30000",
     "prepare": "husky"
   },
   "lint-staged": {

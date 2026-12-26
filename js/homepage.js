@@ -10,6 +10,7 @@ import {
   hasLoadError,
 } from './data/movies.js';
 import { createMovieCard } from './movie-card.js';
+import { genreSlug } from './genre-slug.js';
 
 const ROW_LIMIT = 8;
 const HERO_GENRE_LIMIT = 3;
@@ -61,7 +62,7 @@ function renderHero(movie) {
 
   const title = typeof movie.title === 'string' ? movie.title.trim() : '';
   const slug = typeof movie.slug === 'string' ? movie.slug : '';
-  const href = `movie.html?slug=${encodeURIComponent(slug)}`;
+  const href = `/movie/${encodeURIComponent(slug)}/`;
 
   const stage = section.querySelector('.homepage-hero__stage');
   const overlay = section.querySelector('.homepage-hero__overlay');
@@ -140,7 +141,7 @@ function renderGenreChips(genres) {
   const chips = genres.map((genre) => {
     const chip = document.createElement('a');
     chip.className = 'chip type-label-md';
-    chip.href = `categories.html?genre=${encodeURIComponent(genre)}`;
+    chip.href = `/genre/${genreSlug(genre)}/`;
     chip.textContent = genre;
     return chip;
   });

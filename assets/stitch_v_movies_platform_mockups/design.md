@@ -191,9 +191,7 @@ hover shifts to `--color-primary-container`; disabled uses muted surface
 colors and the `disabled` attribute on `<button>`.
 
 ```html
-<a class="btn btn--primary type-label-lg" href="movie.html?slug=example"
-  >Watch Now</a
->
+<a class="btn btn--primary type-label-lg" href="/movie/example/">Watch Now</a>
 <button class="btn btn--secondary type-label-lg" type="button">
   More Details
 </button>
@@ -283,7 +281,7 @@ Works without JavaScript. Inline SVG icon (24x24 viewBox, stroke width 2,
 
 ### Movie card
 
-An `<a class="movie-card" href="movie.html?slug=...">` wrapping the poster
+An `<a class="movie-card" href="/movie/.../">` wrapping the poster
 frame and text. The poster frame is a 2:3 box: `.movie-card__poster-fallback`
 (title tile on `--color-surface-container-low`, `.type-body-md` in
 `--color-on-surface-variant`, centered, 24px padding, 6px radius) sits at
@@ -295,7 +293,7 @@ JavaScript the `alt` text still renders. Title uses `.type-title-md` and turns
 scales the image to 1.02 over `--duration-media`.
 
 ```html
-<a class="movie-card" href="movie.html?slug=example">
+<a class="movie-card" href="/movie/example/">
   <span class="movie-card__poster">
     <span class="movie-card__poster-fallback type-body-md">Example Title</span>
     <img

@@ -6,6 +6,7 @@
 
 import { getGenres, hasLoadError, search } from './data/movies.js';
 import { createMovieCard } from './movie-card.js';
+import { genreSlug } from './genre-slug.js';
 
 const ERROR_MESSAGE =
   'The catalogue could not be loaded. Please try again later.';
@@ -82,7 +83,7 @@ function renderPrompt(genres) {
   const chips = genres.map((genre) => {
     const chip = document.createElement('a');
     chip.className = 'chip type-label-md';
-    chip.href = `categories.html?genre=${encodeURIComponent(genre)}`;
+    chip.href = `/genre/${genreSlug(genre)}/`;
     chip.textContent = genre;
     return chip;
   });
