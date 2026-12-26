@@ -33,4 +33,6 @@ The validator also runs automatically on pre commit whenever `data/movies.json` 
 
 ## Deployment
 
-Vercel static hosting, zero configuration. Push to the production branch and Vercel deploys automatically.
+Vercel static hosting, zero configuration. The GitHub repository is connected to a Vercel project: every push to `main` produces a production deploy, and pushes to other branches produce preview deploys.
+
+The flow is feature branches into `dev`, then `dev` into `main`. CI (`.github/workflows/ci.yml`) runs lint, format check, catalogue validation, tests, and a generated SEO pages drift check on every push to `main`/`dev` and every pull request.

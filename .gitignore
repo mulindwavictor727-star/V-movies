@@ -10,3 +10,4 @@ stitch_v_movies_platform_mockups.zip
 assets/stitch_v_movies_platform_mockups/*
 !assets/stitch_v_movies_platform_mockups/design.md
 .tmp-verify/
+.vercel/
