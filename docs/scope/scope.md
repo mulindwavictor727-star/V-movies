@@ -205,12 +205,12 @@ The repeatable process for adding movies: verify the YouTube source, extract the
 **Done when:** adding one real verified movie follows the documented workflow end to end with no invented information.
 
 - [x] Design it (spec): `/architect content workflow`
-- [ ] Build it: `/develop content workflow`
-  - [ ] Draft the add path runbook: verification, sourcing, poster, entry, gates, PR flow (AC-1, AC-3 to AC-8)
-  - [ ] Prove it on one real verified movie end to end (AC-9)
-  - [ ] Complete edit, remove, and dead video paths plus the reusable checklist and README link (AC-1, AC-2, AC-8)
+- [x] Build it: `/develop content workflow`
+  - [x] Draft the add path runbook: verification, sourcing, poster, entry, gates, PR flow (AC-1, AC-3 to AC-8)
+  - [x] Prove it on one real verified movie end to end (AC-9)
+  - [x] Complete edit, remove, and dead video paths plus the reusable checklist and README link (AC-1, AC-2, AC-8)
 
-spec [0012](../specs/0012-content-workflow.md)
+spec [0012](../specs/0012-content-workflow.md) · code in `docs/content-workflow.md`, `data/movies.json`
 
 ## Deferred
 
