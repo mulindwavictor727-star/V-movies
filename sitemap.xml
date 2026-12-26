@@ -25,6 +25,9 @@
     <loc>https://v-movies-iota.vercel.app/genre/horror/</loc>
   </url>
   <url>
+    <loc>https://v-movies-iota.vercel.app/genre/romance/</loc>
+  </url>
+  <url>
     <loc>https://v-movies-iota.vercel.app/genre/sci-fi/</loc>
   </url>
   <url>
@@ -66,6 +69,10 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://v-movies-iota.vercel.app/movie/dark-nemesis/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://v-movies-iota.vercel.app/movie/deadland/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
@@ -74,8 +81,28 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://v-movies-iota.vercel.app/movie/falling-romance/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://v-movies-iota.vercel.app/movie/follow-the-dead-2023/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://v-movies-iota.vercel.app/movie/ghost-rider-spirit-of-vengeance/</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://v-movies-iota.vercel.app/movie/guardians-2017/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://v-movies-iota.vercel.app/movie/guardians-drew-maxwell/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://v-movies-iota.vercel.app/movie/love-in-a-foreign-land/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://v-movies-iota.vercel.app/movie/matilda-1996/</loc>
@@ -94,7 +121,23 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://v-movies-iota.vercel.app/movie/range-15-2016/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://v-movies-iota.vercel.app/movie/the-berlin-file-2013/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://v-movies-iota.vercel.app/movie/the-budden/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://v-movies-iota.vercel.app/movie/the-destructor/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://v-movies-iota.vercel.app/movie/the-girl-in-the-river/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
