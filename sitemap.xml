@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://v-movies.example/</loc>
+    <loc>https://v-movies-iota.vercel.app/</loc>
   </url>
   <url>
-    <loc>https://v-movies.example/about.html</loc>
+    <loc>https://v-movies-iota.vercel.app/about.html</loc>
   </url>
   <url>
-    <loc>https://v-movies.example/categories.html</loc>
+    <loc>https://v-movies-iota.vercel.app/categories.html</loc>
   </url>
   <url>
-    <loc>https://v-movies.example/genre/action/</loc>
+    <loc>https://v-movies-iota.vercel.app/genre/action/</loc>
   </url>
   <url>
-    <loc>https://v-movies.example/genre/comedy/</loc>
+    <loc>https://v-movies-iota.vercel.app/genre/comedy/</loc>
   </url>
   <url>
-    <loc>https://v-movies.example/genre/thriller/</loc>
+    <loc>https://v-movies-iota.vercel.app/genre/thriller/</loc>
   </url>
   <url>
-    <loc>https://v-movies.example/movie/8-heads-in-a-duffel-bag/</loc>
+    <loc>https://v-movies-iota.vercel.app/movie/8-heads-in-a-duffel-bag/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://v-movies.example/movie/ghost-rider-spirit-of-vengeance/</loc>
+    <loc>https://v-movies-iota.vercel.app/movie/ghost-rider-spirit-of-vengeance/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://v-movies.example/search.html</loc>
+    <loc>https://v-movies-iota.vercel.app/search.html</loc>
   </url>
 </urlset>

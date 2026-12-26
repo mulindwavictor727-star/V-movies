@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /preview.html
 
-Sitemap: https://v-movies.example/sitemap.xml
+Sitemap: https://v-movies-iota.vercel.app/sitemap.xml
