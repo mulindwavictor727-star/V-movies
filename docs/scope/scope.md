@@ -210,7 +210,7 @@ The repeatable process for adding movies: verify the YouTube source, extract the
   - [x] Prove it on one real verified movie end to end (AC-9)
   - [x] Complete edit, remove, and dead video paths plus the reusable checklist and README link (AC-1, AC-2, AC-8)
 
-spec [0012](../specs/0012-content-workflow.md) · code in `docs/content-workflow.md`, `data/movies.json`
+spec [0012](../specs/0012-content-workflow/index.md) · code in `docs/content-workflow.md`, `data/movies.json`
 
 ## Deferred
 
