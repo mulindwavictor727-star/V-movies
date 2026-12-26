@@ -3,9 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Categories | V Movies</title>
+    <!-- seo:start -->
+    <title>Genres | V Movies</title>
+    <meta
+      name="description"
+      content="Browse the V Movies catalogue by genre and find films to watch."
+    />
+    <link rel="canonical" href="https://v-movies.example/categories.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="V Movies" />
+    <meta property="og:title" content="Genres | V Movies" />
+    <meta
+      property="og:description"
+      content="Browse the V Movies catalogue by genre and find films to watch."
+    />
+    <meta
+      property="og:url"
+      content="https://v-movies.example/categories.html"
+    />
+    <meta name="twitter:card" content="summary" />
+    <!-- seo:end -->
+    <link
+      rel="preload"
+      href="/assets/fonts/playfair-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/raleway.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      (function () {
+        var genre = new URLSearchParams(window.location.search).get('genre');
+        genre = typeof genre === 'string' ? genre.trim() : '';
+        if (!genre) {
+          return;
+        }
+        var slug = genre
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        if (slug) {
+          window.location.replace('/genre/' + slug + '/');
+        } else {
+          window.location.replace('/404.html');
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/categories.css" />
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
@@ -32,18 +84,36 @@
               >Genres</a
             >
           </li>
+          <li>
+            <a class="site-nav__link type-label-md" href="about.html">About</a>
+          </li>
         </ul>
       </nav>
     </header>
     <main class="page" id="main-content">
-      <h1 class="type-display-lg">Genres</h1>
-      <div class="chip-group" role="group" aria-label="Browse by genre">
-        <a class="chip type-label-md" href="categories.html">Drama</a>
-        <a class="chip type-label-md" href="categories.html">Sci-Fi</a>
-        <a class="chip type-label-md" href="categories.html">Thriller</a>
-        <a class="chip type-label-md" href="categories.html">Adventure</a>
-        <a class="chip type-label-md" href="categories.html">Horror</a>
-      </div>
+      <section
+        class="categories-explore"
+        id="explore-section"
+        aria-labelledby="explore-genres-heading"
+        hidden
+      >
+        <div class="categories-explore__heading">
+          <h1 id="explore-genres-heading" class="type-headline-lg">
+            Explore Genres
+          </h1>
+          <span
+            class="categories-explore__count type-label-sm"
+            id="genre-count-label"
+          ></span>
+        </div>
+        <div class="genre-grid" id="genre-grid"></div>
+      </section>
+      <p class="state-message" id="categories-message" hidden></p>
+      <noscript>
+        <p class="state-message">
+          This site needs JavaScript to browse the catalogue.
+        </p>
+      </noscript>
     </main>
     <footer class="site-footer">
       <div class="site-footer__inner">

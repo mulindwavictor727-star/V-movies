@@ -3,9 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- seo:start -->
     <title>Search | V Movies</title>
+    <meta
+      name="description"
+      content="Search the V Movies catalogue by title, genre, and language."
+    />
+    <link rel="canonical" href="https://v-movies.example/search.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="V Movies" />
+    <meta property="og:title" content="Search | V Movies" />
+    <meta
+      property="og:description"
+      content="Search the V Movies catalogue by title, genre, and language."
+    />
+    <meta property="og:url" content="https://v-movies.example/search.html" />
+    <meta name="twitter:card" content="summary" />
+    <!-- seo:end -->
+    <link
+      rel="preload"
+      href="/assets/fonts/playfair-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/raleway.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/search.css" />
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
@@ -32,10 +63,13 @@
               >Genres</a
             >
           </li>
+          <li>
+            <a class="site-nav__link type-label-md" href="about.html">About</a>
+          </li>
         </ul>
       </nav>
     </header>
-    <main class="page" id="main-content">
+    <main class="page search-page" id="main-content">
       <h1 class="type-display-lg">Search</h1>
       <form
         class="search-field"
@@ -66,6 +100,14 @@
             placeholder="Search films, genres, or languages..."
           />
           <button
+            class="search-field__clear btn btn--ghost type-label-md"
+            id="search-clear"
+            type="button"
+            hidden
+          >
+            Clear search
+          </button>
+          <button
             class="search-field__button btn btn--primary type-label-lg"
             type="submit"
           >
@@ -73,6 +115,36 @@
           </button>
         </div>
       </form>
+      <div class="search-results" id="search-results" aria-live="polite">
+        <div class="search-prompt" id="search-prompt" hidden>
+          <p class="search-prompt__copy type-body-lg">
+            Search titles, genres, and languages across the catalogue.
+          </p>
+          <div class="chip-group" id="search-prompt-chips"></div>
+        </div>
+        <p
+          class="search-results__count type-body-sm"
+          id="search-count"
+          hidden
+        ></p>
+        <div class="movie-grid" id="search-grid" hidden></div>
+        <div class="search-empty" id="search-empty" hidden>
+          <p class="type-body-lg" id="search-empty-message"></p>
+          <div class="search-empty__actions">
+            <button
+              class="btn btn--ghost type-label-md"
+              id="search-empty-clear"
+              type="button"
+            >
+              Clear search
+            </button>
+            <a class="search-empty__link type-body-md" href="categories.html"
+              >Browse genres</a
+            >
+          </div>
+        </div>
+        <p class="state-message" id="search-error" hidden></p>
+      </div>
     </main>
     <footer class="site-footer">
       <div class="site-footer__inner">

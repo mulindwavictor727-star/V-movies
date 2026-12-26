@@ -3,9 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- seo:start -->
     <title>V Movies</title>
+    <meta
+      name="description"
+      content="Browse a curated catalogue of films with accurate titles, posters, and details. Watch on the site."
+    />
+    <link rel="canonical" href="https://v-movies.example/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="V Movies" />
+    <meta property="og:title" content="V Movies" />
+    <meta
+      property="og:description"
+      content="Browse a curated catalogue of films with accurate titles, posters, and details. Watch on the site."
+    />
+    <meta property="og:url" content="https://v-movies.example/" />
+    <meta name="twitter:card" content="summary" />
+    <!-- seo:end -->
+    <link
+      rel="preload"
+      href="/assets/fonts/playfair-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/raleway.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/homepage.css" />
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
@@ -34,12 +65,171 @@
               >Genres</a
             >
           </li>
+          <li>
+            <a class="site-nav__link type-label-md" href="about.html">About</a>
+          </li>
         </ul>
       </nav>
     </header>
     <main class="page" id="main-content">
       <h1 class="type-display-lg">V Movies</h1>
       <p class="type-body-lg">One for all of us.</p>
+      <section
+        class="homepage-hero"
+        id="hero-section"
+        aria-labelledby="hero-title"
+        hidden
+      >
+        <div class="homepage-hero__stage">
+          <span
+            class="movie-card__poster-fallback type-body-md homepage-hero__fallback"
+          ></span>
+          <div
+            class="homepage-hero__shade homepage-hero__shade--bottom"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="homepage-hero__shade homepage-hero__shade--side"
+            aria-hidden="true"
+          ></div>
+          <div class="homepage-hero__overlay">
+            <p
+              class="homepage-hero__eyebrow type-label-md"
+              id="hero-eyebrow"
+            ></p>
+            <h2
+              class="homepage-hero__title type-display-lg"
+              id="hero-title"
+            ></h2>
+          </div>
+        </div>
+        <div class="homepage-hero__details">
+          <p
+            class="homepage-hero__description type-body-md"
+            id="hero-description"
+            hidden
+          ></p>
+          <div class="homepage-hero__actions">
+            <a class="btn btn--primary type-label-lg" id="hero-watch" href="#">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              Watch Now
+            </a>
+            <a
+              class="btn btn--secondary type-label-lg"
+              id="hero-details"
+              href="#"
+              >More Details</a
+            >
+            <span
+              class="homepage-hero__meta type-body-sm"
+              id="hero-meta"
+              hidden
+            ></span>
+          </div>
+        </div>
+      </section>
+      <section
+        class="homepage-section"
+        id="search-section"
+        aria-labelledby="search-heading"
+      >
+        <h2 id="search-heading" class="type-headline-md">Search</h2>
+        <form
+          class="search-field"
+          action="search.html"
+          method="get"
+          role="search"
+        >
+          <label class="search-field__label type-label-md" for="homepage-search"
+            >Search the catalogue</label
+          >
+          <div class="search-field__control">
+            <svg
+              class="search-field__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              class="search-field__input type-body-lg"
+              id="homepage-search"
+              name="q"
+              type="search"
+              placeholder="Search films, genres, or languages..."
+            />
+            <button
+              class="search-field__button btn btn--primary type-label-lg"
+              type="submit"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+      </section>
+      <section
+        class="homepage-section"
+        id="genres-section"
+        aria-labelledby="genres-heading"
+        hidden
+      >
+        <h2 id="genres-heading" class="type-headline-md">Genres</h2>
+        <div class="chip-group" id="genre-chips"></div>
+      </section>
+      <section
+        class="homepage-section"
+        id="trending-section"
+        aria-labelledby="trending-heading"
+        hidden
+      >
+        <h2 id="trending-heading" class="type-headline-md">Trending Now</h2>
+        <div
+          class="movie-row"
+          id="trending-row"
+          tabindex="0"
+          role="region"
+          aria-labelledby="trending-heading"
+        ></div>
+      </section>
+      <section
+        class="homepage-section"
+        id="recently-added-section"
+        aria-labelledby="recently-added-heading"
+        hidden
+      >
+        <h2 id="recently-added-heading" class="type-headline-md">
+          Recently Added
+        </h2>
+        <div
+          class="movie-row"
+          id="recently-added-row"
+          tabindex="0"
+          role="region"
+          aria-labelledby="recently-added-heading"
+        ></div>
+      </section>
+      <section class="catalogue-section" aria-labelledby="catalogue-heading">
+        <h2 id="catalogue-heading" class="type-headline-md">Catalogue</h2>
+        <div class="movie-grid" id="catalogue-grid"></div>
+        <p class="state-message" id="catalogue-message" hidden></p>
+      </section>
+      <noscript>
+        <p class="state-message">
+          This site needs JavaScript to browse the catalogue.
+        </p>
+      </noscript>
     </main>
     <footer class="site-footer">
       <div class="site-footer__inner">

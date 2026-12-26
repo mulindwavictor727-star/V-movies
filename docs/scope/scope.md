@@ -15,13 +15,13 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 2   | Coding standards & tooling    | Foundation | done        |
 | 3   | Movie catalogue data model    | Foundation | in-progress |
 | 4   | Design system & UI foundation | Foundation | done        |
-| 5   | Catalogue loop & movie page   | Slice 1    | planned     |
-| 6   | Homepage                      | Slice 2    | planned     |
-| 7   | Categories                    | Slice 3    | planned     |
-| 8   | Search                        | Slice 4    | planned     |
-| 9   | About & 404 pages             | Slice 5    | planned     |
-| 10  | SEO & discoverability         | Slice 6    | planned     |
-| 11  | Responsive & performance pass | Slice 7    | planned     |
+| 5   | Catalogue loop & movie page   | Slice 1    | done        |
+| 6   | Homepage                      | Slice 2    | in-progress |
+| 7   | Categories                    | Slice 3    | in-progress |
+| 8   | Search                        | Slice 4    | in-progress |
+| 9   | About & 404 pages             | Slice 5    | done        |
+| 10  | SEO & discoverability         | Slice 6    | in-progress |
+| 11  | Responsive & performance pass | Slice 7    | done        |
 | 12  | Deployment pipeline           | Launch     | planned     |
 | 13  | Content workflow              | Launch     | planned     |
 
@@ -81,34 +81,61 @@ The visual language: dark cinematic theme per the spec (deep navy and black, ele
 The walking skeleton, merged with the first real slice: load `movies.json`, render movie cards from data, and serve `movie.html?slug=...` with title, poster, description, genres, language, year, and a responsive embedded YouTube player with graceful fallback when a video cannot embed.
 **Done when:** one real movie travels JSON → card → details page → playable embed, end to end.
 
-- [ ] Build it: `/develop catalogue loop & movie page`
+- [x] Design it (spec): `/architect catalogue loop & movie page`
+- [x] Build it: `/develop catalogue loop & movie page`
+  - [x] Seed entry, poster asset, and card renderer (AC-1, AC-2)
+  - [x] Catalogue grid on `index.html` with empty and error states (AC-2, AC-8, AC-10)
+  - [x] Movie details render: meta, poster, description, page title, not found and error states (AC-3, AC-7, AC-8, AC-10)
+  - [x] Click to load YouTube player with fallback panel (AC-4, AC-5)
+  - [x] Related movies row and final lint, validate, and browser pass (AC-6, AC-9)
+
+spec [0005](../specs/0005-catalogue-loop-and-movie-page/index.md) · code in `js/`, `css/`, `data/`, `serve.json`
 
 ## Slice 2: Homepage
 
-### 6. Homepage · needs a decision
+### 6. Homepage · in-progress
 
-The main discovery page: navigation bar, featured movie hero with Watch and More Details actions, genre shortcuts, Trending Now row, and Recently Added sorted by date. The open decision is how featured and trending selections are determined from the catalogue.
+The main discovery page: featured movie hero with Watch and More Details actions, genre shortcuts, Trending Now row, Recently Added sorted by date, and the catalogue grid kept below. Featured and trending come from the `featured` and `trending` flags; the hero falls back to newest `dateAdded` when nothing is flagged.
 **Done when:** every section renders from real catalogue data, featured and trending follow the decided rule, and empty states look intentional.
 
-- [ ] Design it (spec): `/architect homepage`
+- [x] Design it (spec): `/architect homepage`
+- [x] Build it: `/develop homepage`
+  - [x] Catalogue accessors for featured, trending, recently added, and genres (AC-1 to AC-4)
+  - [x] Homepage render module plus hero, chip row, and card rows markup and styles (AC-1 to AC-4, AC-6, AC-7, AC-9)
+  - [x] Wire sections above the catalogue grid and confirm empty, error, and single movie states (AC-5 to AC-8)
+  - [x] Lint, format, validate, and browser pass on section order and keyboard flow (AC-6, AC-9)
+
+spec [0006](../specs/0006-homepage/index.md) · code in `js/`, `css/`, `index.html`
 
 ## Slice 3: Categories
 
-### 7. Categories
+### 7. Categories · in-progress
 
 Genre listing page where picking a genre shows its movies; multi genre movies appear under each of their genres.
 **Done when:** every genre in the catalogue lists its movies and unknown genres show a graceful empty state.
 
-- [ ] Build it: `/develop categories`
+- [x] Build it: `/develop categories`
+  - [x] Genre count and per genre movie accessors in `js/data/movies.js`
+  - [x] Genre tile grid and selected collection markup, styles, and `?genre=` reader in `js/categories.js`
+  - [x] Lint, format, validate, and browser pass on selection, default, unknown genre, and error states
+
+spec [0007](../specs/0007-categories/index.md) (assumed, owes ratification) · code in `js/`, `css/`, `categories.html`
 
 ## Slice 4: Search
 
-### 8. Search · needs a decision
+### 8. Search · in-progress
 
 Client side search across titles, original titles, genres, and language with results updating without a backend. Matching rules, ranking, and empty state behavior need deciding.
 **Done when:** a query returns matching movies live, results link to movie pages, and no matches shows a useful message.
 
-- [ ] Design it (spec): `/architect search`
+- [x] Design it (spec): `/architect search`
+- [x] Build it: `/develop search`
+  - [x] Catalogue matcher: normalized all terms substring matching with relevance tiers in `js/data/movies.js` (AC-2, AC-3)
+  - [x] Search page states (results, prompt, no matches, error) with live `?q=` sync, count line, and clear control (AC-1, AC-4 to AC-9)
+  - [x] Homepage dedicated search section with GET form to `search.html` (AC-10)
+  - [x] Lint, format, validate, and browser pass over all states and the no JavaScript fallback (AC-1 to AC-10)
+
+spec [0008](../specs/0008-search/index.md) · code in `js/`, `css/`, `search.html`, `index.html`
 
 ## Slice 5: About & 404 pages
 
@@ -117,16 +144,30 @@ Client side search across titles, original titles, genres, and language with res
 The About page explaining the V Movies concept ("One for all of us.") and a custom 404 page for bad movie slugs and dead links.
 **Done when:** About renders the concept content and any unknown slug or URL lands on the 404 page.
 
-- [ ] Build it: `/develop about & 404 pages`
+- [x] Build it: `/develop about & 404 pages`
+  - [x] About page sections (concept, purpose, expectations) plus catalogue and search actions in `about.html`
+  - [x] 404 page composition: code display, heading, message, and recovery actions in `404.html`
+  - [x] Shared static page styles in `css/static-pages.css` using design tokens only
+  - [x] About link added to site nav on all pages; nav contract updated in `design.md`
+  - [x] Lint, format, validate, and dev server pass on both pages and unknown URLs
+
+spec [0009](../specs/0009-about-and-404-pages/index.md) · code in `about.html`, `404.html`, `css/static-pages.css`
 
 ## Slice 6: SEO & discoverability
 
-### 10. SEO & discoverability · needs a decision
+### 10. SEO & discoverability · in-progress
 
 Unique titles, meta descriptions, Open Graph tags, canonical URLs, sitemap, robots.txt, and alt text. The open decision is how per movie metadata is delivered on a single static `movie.html` template (for example prerendered variants vs client side injection and what crawlers actually see).
 **Done when:** every page type exposes correct metadata and a sitemap plus robots.txt are served.
 
-- [ ] Design it (spec): `/architect SEO & discoverability`
+- [x] Design it (spec): `/architect SEO & discoverability`
+- [x] Build it: `/develop SEO & discoverability`
+  - [x] SEO generator core: `scripts/generate-seo.mjs`, `SITE_ORIGIN`, managed meta blocks on static pages, `sitemap.xml`, `robots.txt` (AC-1, AC-2, AC-9)
+  - [x] Generated `/movie/<slug>/` pages: full static body, head metadata, JSON-LD, extracted click to load player (AC-1 to AC-6)
+  - [x] Clean URL cutover: `movie.html` and `categories.html` redirects, link updates, `/genre/<name>/` pages (AC-7, AC-8, AC-10)
+  - [x] Regenerate, lint, format, validate, and raw HTML verification pass (AC-1 to AC-11)
+
+spec [0010](../specs/0010-seo-and-discoverability/index.md) · code in `scripts/`, `js/`, `movie/`, `genre/`
 
 ## Slice 7: Responsive & performance pass
 
@@ -135,7 +176,13 @@ Unique titles, meta descriptions, Open Graph tags, canonical URLs, sitemap, robo
 Verify and tighten the whole site across desktop, tablet, and phones: layout breakpoints, readable descriptions, comfortable playback, lazy loaded posters and players, minimal JavaScript, graceful handling of missing fields.
 **Done when:** all pages pass a device spot check and Lighthouse style performance is acceptable on the heaviest page.
 
-- [ ] Build it: `/develop responsive & performance pass`
+- [x] Build it: `/develop responsive & performance pass`
+  - [x] Flow field cost: DPR cap, area scaled particles, pause offscreen, mount after load
+  - [x] Media priority: eager fetchpriority hero and player posters, lazy cards, font preloads
+  - [x] Responsive pass: no horizontal overflow at phone width, nav tap targets, wrapping footer
+  - [x] CDP probe spot check across all page types, lint, validate, and tests green
+
+spec none (verification pass over specs 0004 to 0010) · code in `css/`, `js/`, `scripts/generate-seo.mjs` · verify [0011](../specs/0011-responsive-performance-pass/verify.md)
 
 ## Launch
 
@@ -162,6 +209,8 @@ Out of scope for the current build pass, kept so the plan stays honest.
 - **Additional curated collections**: beyond featured, trending, and recently added, as the catalogue grows
 - **Trending sophistication**: any ranking beyond the rule decided for the homepage
 - **Localized UI**: the site UI stays English; movie language metadata is already in scope
+- **Movie runtime display**: the schema has no runtime field; showing it needs a spec 0003 extension (from spec 0005)
+- **Branded default OG image**: non movie pages share without an image until a 1200x630 brand asset exists (from spec 0010)
 
 ## Legend
 

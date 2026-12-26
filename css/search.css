@@ -1,0 +1,48 @@
+/* Search page: results region with prompt, count line, card grid,
+   no matches, and error states. Composes shared tokens, .movie-grid,
+   .chip, and .state-message; see assets/stitch_v_movies_platform_mockups/design.md. */
+
+/* Breathing room between the heading, field, and results */
+.search-page > .search-field {
+  margin-top: var(--space-md);
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-section);
+}
+
+.search-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.search-prompt__copy {
+  color: var(--color-on-surface-variant);
+}
+
+.search-results__count {
+  color: var(--color-on-surface-variant);
+}
+
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.search-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.search-empty__link {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
