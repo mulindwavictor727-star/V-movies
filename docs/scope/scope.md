@@ -21,7 +21,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 8   | Search                        | Slice 4    | in-progress |
 | 9   | About & 404 pages             | Slice 5    | done        |
 | 10  | SEO & discoverability         | Slice 6    | in-progress |
-| 11  | Responsive & performance pass | Slice 7    | planned     |
+| 11  | Responsive & performance pass | Slice 7    | in-progress |
 | 12  | Deployment pipeline           | Launch     | planned     |
 | 13  | Content workflow              | Launch     | planned     |
 
@@ -171,12 +171,18 @@ spec [0010](../specs/0010-seo-and-discoverability/index.md) · code in `scripts/
 
 ## Slice 7: Responsive & performance pass
 
-### 11. Responsive & performance pass
+### 11. Responsive & performance pass · in-progress
 
 Verify and tighten the whole site across desktop, tablet, and phones: layout breakpoints, readable descriptions, comfortable playback, lazy loaded posters and players, minimal JavaScript, graceful handling of missing fields.
 **Done when:** all pages pass a device spot check and Lighthouse style performance is acceptable on the heaviest page.
 
-- [ ] Build it: `/develop responsive & performance pass`
+- [x] Build it: `/develop responsive & performance pass`
+  - [x] Flow field cost: DPR cap, area scaled particles, pause offscreen, mount after load
+  - [x] Media priority: eager fetchpriority hero and player posters, lazy cards, font preloads
+  - [x] Responsive pass: no horizontal overflow at phone width, nav tap targets, wrapping footer
+  - [x] CDP probe spot check across all page types, lint, validate, and tests green
+
+spec none (verification pass over specs 0004 to 0010) · code in `css/`, `js/`, `scripts/generate-seo.mjs`
 
 ## Launch
 
