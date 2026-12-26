@@ -26,4 +26,4 @@ jobs:
       - name: Generated SEO pages are in sync
         run: |
           npm run seo
-          git diff --exit-code -- movie/ genre/ sitemap.xml robots.txt
+          test -z "$(git status --porcelain)"
