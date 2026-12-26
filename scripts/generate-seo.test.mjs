@@ -22,7 +22,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = join(REPO_ROOT, 'scripts', 'generate-seo.mjs');
-const SITE_ORIGIN = 'https://v-movies.example';
+const SITE_ORIGIN = 'https://v-movies-iota.vercel.app';
 
 const STATIC_PAGE_FILES = [
   'index.html',
