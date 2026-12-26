@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="V Movies">
+  <rect
+    x="1.5"
+    y="1.5"
+    width="61"
+    height="61"
+    rx="13"
+    fill="#121316"
+    stroke="#e5c483"
+    stroke-opacity="0.5"
+    stroke-width="2.5"
+  />
+  <path
+    fill="#e5c483"
+    d="M9 13.5h19.5V18H9zM36.5 13.5H55V18H36.5zM12 17h12l8.5 24 8.5-24h11l-18 39h-4z"
+  />
+</svg>
