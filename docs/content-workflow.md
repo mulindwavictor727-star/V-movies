@@ -71,7 +71,13 @@ Whatever the source, the file lands at `assets/images/posters/<slug>.<ext>` and 
 - roughly 600px wide
 - under roughly 200KB
 
-Normalize with whatever image tool you have (for example `ffmpeg -i in.jpg -vf "scale=600:-2" out.jpg`). Write down exactly where the art came from; the pull request records it.
+Normalize with whatever image tool you have so the result is exactly 600x900 pixels in 2:3 portrait, whatever shape the source was. A plain `scale=600:-2` is not enough on its own: it preserves the source proportions, so a 16:9 YouTube thumbnail would come out wide instead of portrait, and `npm run validate` checks the path and file existence, not the pixels. If the source is already 2:3, `ffmpeg -i in.jpg -vf "scale=600:-2" -q:v 4 out.jpg` is fine. For any other shape, pad the image onto a blurred fill so nothing is cropped away:
+
+```sh
+ffmpeg -i in.jpg -vf "split[bg][fg];[bg]scale=600:900:force_original_aspect_ratio=increase,crop=600:900,boxblur=20[bg2];[fg]scale=600:900:force_original_aspect_ratio=decrease[fg2];[bg2][fg2]overlay=(W-w)/2:(H-h)/2,format=yuv420p" -q:v 4 out.jpg
+```
+
+After normalizing, open the file and confirm it is exactly 600x900 and looks right (no awkward crop, no tiny image floating in blur). Only then write down exactly where the art came from; the pull request records it.
 
 ### 6. Author the entry
 
