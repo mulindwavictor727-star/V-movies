@@ -6,7 +6,10 @@
  * writes to it. Output is deterministic: the same catalogue produces
  * byte identical files.
  *
- * Usage: npm run seo
+ * Usage: npm run seo [rootDir]
+ *
+ * rootDir defaults to the repository root and exists so tests can point the
+ * generator at a temporary fixture tree instead of the committed pages.
  *
  * SITE_ORIGIN is a single constant below; update it when the production
  * domain lands (spec 0010 follow-up) and rerun this script. */
@@ -17,7 +20,6 @@ import { fileURLToPath } from 'node:url';
 import prettier from 'prettier';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CATALOGUE_PATH = join(REPO_ROOT, 'data', 'movies.json');
 const SITE_ORIGIN = 'https://v-movies.example';
 
 const SEO_START = '<!-- seo:start -->';
@@ -499,8 +501,7 @@ function robotsTxt() {
   return `User-agent: *\nAllow: /\nDisallow: /preview.html\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
 }
 
-async function formatHtml(filePath, html) {
-  const config = await prettier.resolveConfig(filePath);
+async function formatHtml(filePath, html, config) {
   return prettier.format(html, {
     ...config,
     parser: 'html',
@@ -508,25 +509,29 @@ async function formatHtml(filePath, html) {
   });
 }
 
-async function writeFormatted(filePath, html) {
-  writeFileSync(filePath, await formatHtml(filePath, html), 'utf8');
+async function writeFormatted(filePath, html, config) {
+  writeFileSync(filePath, await formatHtml(filePath, html, config), 'utf8');
 }
 
-async function main() {
+async function main(rootDir = REPO_ROOT) {
   if (!SITE_ORIGIN) {
     fatal('SITE_ORIGIN is empty; set the production origin in this script');
   }
 
+  /* Prettier config is repo level; resolve it once per run instead of per
+     file so generation stays fast on large catalogues. */
+  const prettierConfig =
+    (await prettier.resolveConfig(join(rootDir, 'index.html'))) ?? {};
+
+  const cataloguePath = join(rootDir, 'data', 'movies.json');
   let catalogue;
   try {
-    catalogue = JSON.parse(readFileSync(CATALOGUE_PATH, 'utf8'));
+    catalogue = JSON.parse(readFileSync(cataloguePath, 'utf8'));
   } catch (error) {
-    fatal(`cannot read catalogue "${CATALOGUE_PATH}": ${error.message}`);
+    fatal(`cannot read catalogue "${cataloguePath}": ${error.message}`);
   }
   if (!Array.isArray(catalogue)) {
-    fatal(
-      `"${CATALOGUE_PATH}" must contain a top level array of movie entries`,
-    );
+    fatal(`"${cataloguePath}" must contain a top level array of movie entries`);
   }
   if (catalogue.length === 0) {
     fatal('catalogue is empty; nothing to generate');
@@ -582,27 +587,32 @@ async function main() {
   /* Generated directories are fully owned by this script: wipe and rewrite
      so deleted catalogue entries or genres lose their pages. */
   for (const dir of ['movie', 'genre']) {
-    rmSync(join(REPO_ROOT, dir), { recursive: true, force: true });
-    mkdirSync(join(REPO_ROOT, dir), { recursive: true });
+    rmSync(join(rootDir, dir), { recursive: true, force: true });
+    mkdirSync(join(rootDir, dir), { recursive: true });
   }
 
   for (const movie of catalogue) {
-    const dir = join(REPO_ROOT, 'movie', movie.slug);
+    const dir = join(rootDir, 'movie', movie.slug);
     mkdirSync(dir, { recursive: true });
     await writeFormatted(
       join(dir, 'index.html'),
       moviePageHtml(movie, relatedMovies(movie, catalogue)),
+      prettierConfig,
     );
   }
 
   for (const entry of genres.values()) {
-    const dir = join(REPO_ROOT, 'genre', entry.slug);
+    const dir = join(rootDir, 'genre', entry.slug);
     mkdirSync(dir, { recursive: true });
-    await writeFormatted(join(dir, 'index.html'), genrePageHtml(entry));
+    await writeFormatted(
+      join(dir, 'index.html'),
+      genrePageHtml(entry),
+      prettierConfig,
+    );
   }
 
   for (const page of STATIC_PAGES) {
-    const filePath = join(REPO_ROOT, page.file);
+    const filePath = join(rootDir, page.file);
     let html;
     try {
       html = readFileSync(filePath, 'utf8');
@@ -612,6 +622,7 @@ async function main() {
     await writeFormatted(
       filePath,
       injectMetaBlock(html, staticMetaLines(page)),
+      prettierConfig,
     );
   }
 
@@ -629,15 +640,16 @@ async function main() {
     })),
   ];
 
-  writeFileSync(join(REPO_ROOT, 'sitemap.xml'), sitemapXml(urls), 'utf8');
-  writeFileSync(join(REPO_ROOT, 'robots.txt'), robotsTxt(), 'utf8');
+  writeFileSync(join(rootDir, 'sitemap.xml'), sitemapXml(urls), 'utf8');
+  writeFileSync(join(rootDir, 'robots.txt'), robotsTxt(), 'utf8');
 
   console.log(
     `seo: generated ${catalogue.length} movie pages, ${genres.size} genre pages, 6 static page meta blocks, sitemap.xml, robots.txt`,
   );
 }
 
-main().catch((error) => {
+const rootDir = process.argv[2] ? resolve(process.argv[2]) : REPO_ROOT;
+main(rootDir).catch((error) => {
   console.error(`ERROR: ${error.message}`);
   process.exit(1);
 });
