@@ -150,9 +150,13 @@ export function mountFlowField(container, options = {}) {
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     state.width = container.clientWidth;
-    state.height = container.clientHeight;
+    /* The container (main) grows with the catalogue; bound the field to
+       one viewport height so offscreen rows add no backing store or
+       per-frame fill cost. */
+    state.height = Math.min(container.clientHeight, window.innerHeight);
     canvas.width = Math.round(state.width * dpr);
     canvas.height = Math.round(state.height * dpr);
+    canvas.style.height = `${state.height}px`;
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     const areaScale = Math.min(1, (state.width * state.height) / BASE_AREA);
     const count = Math.max(
@@ -218,9 +222,33 @@ export function mountFlowField(container, options = {}) {
     state.mouse.y = -1000;
   };
 
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches;
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reducedMotion = motionQuery.matches;
+
+  /* The OS setting can flip while the page is open: stop the loop and
+     freeze on a static frame when motion is reduced, resume when it is
+     not. */
+  const handleMotionChange = (event) => {
+    reducedMotion = event.matches;
+    if (reducedMotion) {
+      if (animationFrameId !== 0) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
+      paint();
+    } else {
+      syncAnimation();
+    }
+  };
+  motionQuery.addEventListener('change', handleMotionChange);
+
+  const handleWindowResize = () => {
+    resize();
+    if (reducedMotion) {
+      paint();
+    }
+  };
+  window.addEventListener('resize', handleWindowResize);
 
   resize();
   if (reducedMotion) {
@@ -242,6 +270,8 @@ export function mountFlowField(container, options = {}) {
   return () => {
     viewObserver.disconnect();
     observer.disconnect();
+    motionQuery.removeEventListener('change', handleMotionChange);
+    window.removeEventListener('resize', handleWindowResize);
     container.removeEventListener('mousemove', handleMouseMove);
     container.removeEventListener('mouseleave', handleMouseLeave);
     cancelAnimationFrame(animationFrameId);
