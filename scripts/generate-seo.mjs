@@ -74,6 +74,19 @@ const STATIC_PAGES = [
   },
 ];
 
+/* Vercel Web Analytics (plain HTML implementation): queues events on
+   window.va, then the deferred script posts pageviews to /_vercel/insights.
+   The script 404s harmlessly until Analytics is enabled on the Vercel
+   project, so it is safe on every page including local previews. */
+const ANALYTICS_SNIPPET = `    <script>
+      window.va =
+        window.va ||
+        function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>`;
+
 function fatal(message) {
   console.error(`ERROR: ${message}`);
   process.exit(1);
@@ -363,6 +376,7 @@ ${headBlock(metaLines)}
     <script type="application/ld+json">
 ${movieJsonLd(movie, description)}
     </script>
+${ANALYTICS_SNIPPET}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -478,6 +492,7 @@ ${headBlock(metaLines)}
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/categories.css" />
     <link rel="stylesheet" href="/css/responsive.css" />
+${ANALYTICS_SNIPPET}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
