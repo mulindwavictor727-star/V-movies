@@ -23,9 +23,18 @@ async function init() {
 
   await renderHomepageSections();
 
-  const main = document.getElementById('main-content');
-  if (main) {
-    mountFlowField(main);
+  /* Mount after load so the canvas raster never competes with the hero
+     image for the critical rendering path. */
+  const mountField = () => {
+    const main = document.getElementById('main-content');
+    if (main) {
+      mountFlowField(main);
+    }
+  };
+  if (document.readyState === 'complete') {
+    mountField();
+  } else {
+    window.addEventListener('load', mountField, { once: true });
   }
 
   const movies = await getAll();

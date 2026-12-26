@@ -289,9 +289,9 @@ function moviePageHtml(movie, related) {
   const description = metaDescription(movie);
   const canonical = `${SITE_ORIGIN}/movie/${movie.slug}/`;
   const posterSrc = movie.poster ? `/${movie.poster}` : '';
-  const posterImg = (className, hiddenClass) =>
+  const posterImg = (className, hiddenClass, eager = false) =>
     movie.poster
-      ? `<img class="${className}" src="${escapeHtml(posterSrc)}" alt="${title} poster" width="300" height="450" loading="lazy" decoding="async" onerror="this.classList.add('${hiddenClass}')" />`
+      ? `<img class="${className}" src="${escapeHtml(posterSrc)}" alt="${title} poster" width="300" height="450" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.classList.add('${hiddenClass}')" />`
       : '';
 
   const metaLines = [
@@ -317,6 +317,7 @@ function moviePageHtml(movie, related) {
   const playerPoster = posterImg(
     'movie-player__poster',
     'movie-player__poster--hidden',
+    true,
   );
   const detailsPoster = posterImg(
     'movie-details__poster-img',
@@ -341,6 +342,20 @@ ${indent(movieCardsHtml(related), '          ')}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 ${headBlock(metaLines)}
+    <link
+      rel="preload"
+      href="/assets/fonts/playfair-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/raleway.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/movie.css" />
@@ -445,6 +460,20 @@ function genrePageHtml(entry) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 ${headBlock(metaLines)}
+    <link
+      rel="preload"
+      href="/assets/fonts/playfair-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/raleway.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/categories.css" />

@@ -12,6 +12,14 @@ const FRICTION = 0.95;
 const MIN_LIFE = 100;
 const LIFE_RANGE = 200;
 
+/* Backing store caps at 1.5x CSS pixels: full DPR repaint of a page tall
+   canvas costs fill rate on every frame for an ambient effect. */
+const MAX_DPR = 1.5;
+/* Particle count scales with canvas area so phones do not pay desktop
+   cost, with a floor so the field never looks empty. */
+const BASE_AREA = 1280 * 800;
+const MIN_PARTICLES = 60;
+
 const DEFAULTS = {
   trailOpacity: 0.15,
   particleCount: 240,
@@ -138,16 +146,20 @@ export function mountFlowField(container, options = {}) {
     mouse: { x: -1000, y: -1000 },
   };
   let particles = [];
-  let animationFrameId = 0;
 
   const resize = () => {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     state.width = container.clientWidth;
     state.height = container.clientHeight;
     canvas.width = Math.round(state.width * dpr);
     canvas.height = Math.round(state.height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    particles = Array.from({ length: particleCount }, () =>
+    const areaScale = Math.min(1, (state.width * state.height) / BASE_AREA);
+    const count = Math.max(
+      MIN_PARTICLES,
+      Math.round(particleCount * areaScale),
+    );
+    particles = Array.from({ length: count }, () =>
       createParticle(state.width, state.height),
     );
   };
@@ -162,10 +174,39 @@ export function mountFlowField(container, options = {}) {
     }
   };
 
+  let animationFrameId = 0;
+  let inView = true;
+
   const animate = () => {
+    animationFrameId = 0;
+    if (!inView) {
+      return;
+    }
     paint();
     animationFrameId = requestAnimationFrame(animate);
   };
+
+  /* rAF already pauses in hidden tabs; the observer stops the loop when
+     the canvas scrolls out of view so an offscreen field costs nothing. */
+  const syncAnimation = () => {
+    if (reducedMotion) {
+      return;
+    }
+    if (inView && animationFrameId === 0) {
+      animationFrameId = requestAnimationFrame(animate);
+    } else if (!inView && animationFrameId !== 0) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = 0;
+    }
+  };
+
+  const viewObserver = new IntersectionObserver(
+    (entries) => {
+      inView = entries[0]?.isIntersecting ?? true;
+      syncAnimation();
+    },
+    { threshold: 0 },
+  );
 
   const handleMouseMove = (event) => {
     const rect = canvas.getBoundingClientRect();
@@ -184,16 +225,22 @@ export function mountFlowField(container, options = {}) {
   resize();
   if (reducedMotion) {
     paint();
-  } else {
-    animate();
   }
+  viewObserver.observe(wrapper);
+  syncAnimation();
 
-  const observer = new ResizeObserver(resize);
+  const observer = new ResizeObserver(() => {
+    resize();
+    if (reducedMotion) {
+      paint();
+    }
+  });
   observer.observe(container);
   container.addEventListener('mousemove', handleMouseMove);
   container.addEventListener('mouseleave', handleMouseLeave);
 
   return () => {
+    viewObserver.disconnect();
     observer.disconnect();
     container.removeEventListener('mousemove', handleMouseMove);
     container.removeEventListener('mouseleave', handleMouseLeave);

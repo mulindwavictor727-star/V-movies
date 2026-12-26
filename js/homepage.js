@@ -79,6 +79,7 @@ function renderHero(movie) {
     img.src = movie.poster;
     img.alt = title ? `${title} poster` : 'Movie poster';
     img.decoding = 'async';
+    img.fetchPriority = 'high';
     img.addEventListener('error', () => {
       img.classList.add('movie-card__poster-img--hidden');
     });
