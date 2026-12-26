@@ -39,7 +39,10 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "serve": "^14.2.1",
+    "serve": "^14.2.8",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
   }
 }
