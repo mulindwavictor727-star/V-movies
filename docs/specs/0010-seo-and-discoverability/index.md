@@ -1,7 +1,7 @@
 # 0010. SEO and discoverability
 
 **Date**: 2026-12-26
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 

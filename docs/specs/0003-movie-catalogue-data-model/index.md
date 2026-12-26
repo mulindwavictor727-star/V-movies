@@ -1,7 +1,7 @@
 # 0003 · Movie catalogue data model
 
 **Date**: 2026-12-25
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 

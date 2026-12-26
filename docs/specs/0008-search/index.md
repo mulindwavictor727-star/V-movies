@@ -1,7 +1,7 @@
 # 0008. Client side search across the catalogue
 
 **Date**: 2026-12-26
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
