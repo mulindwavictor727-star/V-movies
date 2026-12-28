@@ -3,7 +3,7 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/**', '.agents/**', '.git/**'],
+    ignores: ['node_modules/**', '.agents/**', '.git/**', '.tmp-verify/**'],
   },
   js.configs.recommended,
   {

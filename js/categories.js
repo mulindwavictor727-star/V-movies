@@ -3,6 +3,7 @@
  * redirect in categories.html and the generated genre pages (spec 0010). */
 
 import { getGenreCounts, hasLoadError } from './data/movies.js';
+import { replaceChildren } from './dom.js';
 import { genreSlug } from './genre-slug.js';
 
 const ERROR_MESSAGE =
@@ -35,7 +36,7 @@ function renderGenreTiles(counts) {
     tile.append(name, count);
     return tile;
   });
-  grid.replaceChildren(...tiles);
+  replaceChildren(grid, ...tiles);
 }
 
 /**

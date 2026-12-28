@@ -6,6 +6,7 @@
 
 import { getGenres, hasLoadError, search } from './data/movies.js';
 import { createMovieCard } from './movie-card.js';
+import { replaceChildren } from './dom.js';
 import { genreSlug } from './genre-slug.js';
 
 const ERROR_MESSAGE =
@@ -87,7 +88,7 @@ function renderPrompt(genres) {
     chip.textContent = genre;
     return chip;
   });
-  promptChips.replaceChildren(...chips);
+  replaceChildren(promptChips, ...chips);
   prompt.hidden = false;
 }
 
@@ -102,7 +103,7 @@ function renderResults(query, movies) {
   const cards = movies
     .map((movie) => createMovieCard(movie))
     .filter((card) => card !== null);
-  grid.replaceChildren(...cards);
+  replaceChildren(grid, ...cards);
   count.hidden = false;
   grid.hidden = false;
 }
