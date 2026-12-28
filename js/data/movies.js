@@ -243,15 +243,19 @@ function searchTerms(query) {
  */
 function movieSearchFields(movie) {
   const strings = (value) => (typeof value === 'string' ? [value] : []);
-  const titleFields = [movie.title, movie.originalTitle]
-    .flatMap(strings)
-    .map(normalizeSearchText);
-  const genreFields = (Array.isArray(movie.genres) ? movie.genres : [])
-    .flatMap(strings)
-    .map(normalizeSearchText);
-  const languageFields = [movie.language, movie.translation]
-    .flatMap(strings)
-    .map(normalizeSearchText);
+  /* Array.prototype.flatMap is ES2019 and missing on older mobile
+     Safari, so flatten with reduce and concat instead. */
+  const collect = (values) =>
+    values.reduce((all, value) => all.concat(strings(value)), []);
+  const titleFields = collect([movie.title, movie.originalTitle]).map(
+    normalizeSearchText,
+  );
+  const genreFields = collect(
+    Array.isArray(movie.genres) ? movie.genres : [],
+  ).map(normalizeSearchText);
+  const languageFields = collect([movie.language, movie.translation]).map(
+    normalizeSearchText,
+  );
   const combined = [...titleFields, ...genreFields, ...languageFields].join(
     ' ',
   );
