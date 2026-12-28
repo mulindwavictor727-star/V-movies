@@ -60,9 +60,14 @@ export function msUntilNextHour(nowMs) {
 function watchHeroDetailsPlacement(stage, overlay, details) {
   const desktop = window.matchMedia('(min-width: 768px)');
   const place = () => {
+    /* Skip the move when the block is already correctly placed: append()
+       and insertAdjacentElement() reparent the node even in place, which
+       drops keyboard focus from links inside it on every hero swap. */
     if (desktop.matches) {
-      overlay.append(details);
-    } else {
+      if (details.parentElement !== overlay) {
+        overlay.append(details);
+      }
+    } else if (details.previousElementSibling !== stage) {
       stage.insertAdjacentElement('afterend', details);
     }
   };
@@ -237,6 +242,7 @@ function startHeroRotation(pool, placeDetails, initialSlot) {
   }
 
   let displayedSlot = initialSlot;
+  let rotationTimer;
   let fadeTimer;
 
   const swapTo = (slot) => {
@@ -256,7 +262,12 @@ function startHeroRotation(pool, placeDetails, initialSlot) {
     }, HERO_FADE_MS);
   };
 
+  /* Every resync clears and re-arms the boundary timer with a freshly
+     computed delay, so a device clock change cannot leave a stale timer
+     firing at the wrong time. At most one rotation timer is active. */
   const resync = () => {
+    clearTimeout(rotationTimer);
+    rotationTimer = setTimeout(resync, msUntilNextHour(Date.now()));
     const slot = heroSlotAt(Date.now(), pool.length);
     if (slot === displayedSlot) {
       return;
@@ -265,14 +276,7 @@ function startHeroRotation(pool, placeDetails, initialSlot) {
     swapTo(slot);
   };
 
-  const scheduleSwap = () => {
-    setTimeout(() => {
-      resync();
-      scheduleSwap();
-    }, msUntilNextHour(Date.now()));
-  };
-
-  scheduleSwap();
+  resync();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       resync();

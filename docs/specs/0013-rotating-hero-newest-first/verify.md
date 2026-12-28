@@ -5,7 +5,7 @@ _Steps derived from spec 0013 acceptance criteria. `/check verify` runs these; `
 ## UI / manual
 
 - [ ] Open `index.html` → hero shows the movie at `pool[floor(Date.now()/3600000) mod pool.length]` where pool is the 8 `featured: true` entries in file order; hero eyebrow reads `Featured Selection · <year>` → AC-1, AC-2
-- [ ] Compare hero slot in devtools console: `heroSlotAt(Date.now(), 8)` matches the displayed movie's position in the featured file order pool → AC-2
+- [ ] Compare hero slot in devtools console: `const { heroSlotAt } = await import('./js/homepage.js'); heroSlotAt(Date.now(), 8)` matches the displayed movie's position in the featured file order pool → AC-2
 - [ ] Simulate the hour boundary (devtools console: temporarily call the resync path, or wait for a boundary) → hero swaps to the next pool entry in place with a 350ms fade; `homepage-hero--transitioning` appears on `#hero-section` then is removed → AC-3, AC-4
 - [ ] With `prefers-reduced-motion: reduce` emulated → swap is instant and the transitioning class is never added → AC-4
 - [ ] Tab to Watch Now / More Details, trigger a swap → focus stays on the same link and `href` updates to the new movie → AC-4, AC-8
