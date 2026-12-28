@@ -3,6 +3,7 @@
 import { getAll, hasLoadError } from './data/movies.js';
 import { createMovieCard } from './movie-card.js';
 import { renderHomepageSections } from './homepage.js';
+import { replaceChildren } from './dom.js';
 
 const EMPTY_MESSAGE = 'No movies in the catalogue yet.';
 const ERROR_MESSAGE =
@@ -20,7 +21,13 @@ async function init() {
     return;
   }
 
-  await renderHomepageSections();
+  /* A failure in the optional homepage sections must not take the
+     catalogue grid down with it. */
+  try {
+    await renderHomepageSections();
+  } catch (error) {
+    console.error('Failed to render homepage sections:', error);
+  }
 
   const movies = await getAll();
   if (hasLoadError()) {
@@ -39,7 +46,7 @@ async function init() {
     showStateMessage(message, EMPTY_MESSAGE);
     return;
   }
-  grid.replaceChildren(...cards);
+  replaceChildren(grid, ...cards);
 }
 
 init();
