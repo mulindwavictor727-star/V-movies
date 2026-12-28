@@ -5,7 +5,7 @@
 - **Language / Runtime**: HTML5, CSS3, vanilla JavaScript ES6+ modules (`<script type="module">`, relative imports). JSDoc types on shared module exports. No framework, no build step, no polyfills.
 - **Key dependencies**: none at runtime; dev only: `serve` ^14.2.1 (runs `serve . --no-clipboard` on port 3000), `eslint` + `@eslint/js` + `globals` (lint), `prettier` (format), `husky` + `lint-staged` (pre commit)
 - **Package manager**: npm
-- **Data**: `data/movies.json`, fetched once by `js/data/movies.js`, the only module that touches the JSON
+- **Data**: `data/movies.json`, fetched once by `js/data/movies.js`, the only module that touches the JSON. `getSortedByDateAdded()` is the shared newest first order (hero fallback, Recently Added, homepage grid); `getFeaturedRotation()` feeds the hourly rotating homepage hero.
 
 ## Build approach
 
@@ -49,6 +49,7 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
 - Expected failures return explicit state, not exceptions: `js/data/movies.js` exposes a `loadError` flag and accessors return empty results, pages render graceful empty or failed states.
 - Documented public APIs: every exported function in shared modules (`js/data/`, `movie-card.js`, `navigation.js`) carries a JSDoc comment.
 - Naming: kebab case file names, camelCase functions and variables, consistent across HTML, CSS, and JS.
+- Older mobile browsers: avoid post ES2019 APIs (no `flatMap`); use the fallbacks in `js/dom.js` (`replaceChildren`, `onMediaChange`) for DOM APIs older Safari and Android WebViews lack.
 - Accessibility baseline WCAG AA on all UI: semantic HTML, alt text, keyboard reachable controls, visible focus, sufficient contrast.
 - Lint plus format runs before every commit via husky and lint-staged (`npm run lint`, `npm run format`, `npm run format:check`); unit tests plus `/check verify` is the testing gate; a basic CI check runs on push once the GitHub remote exists.
 
