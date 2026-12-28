@@ -3,6 +3,8 @@
  * injects the IFrame API on first click, and shows the fallback panel on
  * failure or timeout. No YouTube request happens before activation. */
 
+import { replaceChildren } from './dom.js';
+
 const FALLBACK_MESSAGE = "This video can't be played here.";
 const WATCH_ON_YOUTUBE_TEXT = 'Watch on YouTube';
 const BACK_LINK_TEXT = 'Back to the catalogue';
@@ -114,7 +116,7 @@ function enhancePlayer(playerBox) {
     clearApiTimeout();
     state.mode = 'fallback';
     const panel = buildFallbackPanel(youtubeId);
-    playerBox.replaceChildren(panel);
+    replaceChildren(playerBox, panel);
     panel.focus();
   }
 
@@ -124,7 +126,7 @@ function enhancePlayer(playerBox) {
     }
     const mount = document.createElement('div');
     mount.className = 'movie-player__embed';
-    playerBox.replaceChildren(mount);
+    replaceChildren(playerBox, mount);
     try {
       new YT.Player(mount, {
         videoId: youtubeId,

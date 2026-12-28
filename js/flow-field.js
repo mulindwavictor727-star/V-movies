@@ -3,6 +3,8 @@
  * NeuralBackground component, recoloured to the Editorial Cinema tokens.
  * Mount with mountFlowField(); it returns a destroy function. */
 
+import { onMediaChange } from './dom.js';
+
 const PARTICLE_SIZE = 1.5;
 const FLOW_SCALE = 0.005;
 const FLOW_FORCE = 0.2;
@@ -25,6 +27,12 @@ const DEFAULTS = {
   particleCount: 240,
   speed: 0.6,
 };
+
+/* options.x ?? fallback without the nullish coalescing syntax, which
+   older mobile browsers cannot parse. */
+function withDefault(value, fallback) {
+  return value === undefined ? fallback : value;
+}
 
 /**
  * Resolves a CSS custom property to a computed color, with a fallback.
@@ -118,12 +126,20 @@ function createParticle(width, height) {
  * @returns {() => void} Destroy function that stops the animation and removes the canvas.
  */
 export function mountFlowField(container, options = {}) {
-  const trailOpacity = options.trailOpacity ?? DEFAULTS.trailOpacity;
-  const particleCount = options.particleCount ?? DEFAULTS.particleCount;
-  const speed = options.speed ?? DEFAULTS.speed;
-  const color = options.color ?? tokenColor('--color-primary', '#e5c483');
-  const fadeColor =
-    options.fadeColor ?? tokenColor('--color-background', '#121316');
+  const trailOpacity = withDefault(options.trailOpacity, DEFAULTS.trailOpacity);
+  const particleCount = withDefault(
+    options.particleCount,
+    DEFAULTS.particleCount,
+  );
+  const speed = withDefault(options.speed, DEFAULTS.speed);
+  const color = withDefault(
+    options.color,
+    tokenColor('--color-primary', '#e5c483'),
+  );
+  const fadeColor = withDefault(
+    options.fadeColor,
+    tokenColor('--color-background', '#121316'),
+  );
 
   const wrapper = document.createElement('div');
   wrapper.className = 'flow-field';
@@ -204,13 +220,20 @@ export function mountFlowField(container, options = {}) {
     }
   };
 
-  const viewObserver = new IntersectionObserver(
-    (entries) => {
-      inView = entries[0]?.isIntersecting ?? true;
-      syncAnimation();
-    },
-    { threshold: 0 },
-  );
+  /* Older mobile browsers lack IntersectionObserver and ResizeObserver;
+     without them the field still animates, it just cannot pause offscreen
+     or track resizes live. */
+  let viewObserver;
+  if (typeof IntersectionObserver === 'function') {
+    viewObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        inView = !entry || entry.isIntersecting !== false;
+        syncAnimation();
+      },
+      { threshold: 0 },
+    );
+  }
 
   const handleMouseMove = (event) => {
     const rect = canvas.getBoundingClientRect();
@@ -240,7 +263,7 @@ export function mountFlowField(container, options = {}) {
       syncAnimation();
     }
   };
-  motionQuery.addEventListener('change', handleMotionChange);
+  const unwatchMotion = onMediaChange(motionQuery, handleMotionChange);
 
   const handleWindowResize = () => {
     resize();
@@ -254,23 +277,32 @@ export function mountFlowField(container, options = {}) {
   if (reducedMotion) {
     paint();
   }
-  viewObserver.observe(wrapper);
+  if (viewObserver) {
+    viewObserver.observe(wrapper);
+  }
   syncAnimation();
 
-  const observer = new ResizeObserver(() => {
-    resize();
-    if (reducedMotion) {
-      paint();
-    }
-  });
-  observer.observe(container);
+  let resizeObserver;
+  if (typeof ResizeObserver === 'function') {
+    resizeObserver = new ResizeObserver(() => {
+      resize();
+      if (reducedMotion) {
+        paint();
+      }
+    });
+    resizeObserver.observe(container);
+  }
   container.addEventListener('mousemove', handleMouseMove);
   container.addEventListener('mouseleave', handleMouseLeave);
 
   return () => {
-    viewObserver.disconnect();
-    observer.disconnect();
-    motionQuery.removeEventListener('change', handleMotionChange);
+    if (viewObserver) {
+      viewObserver.disconnect();
+    }
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+    }
+    unwatchMotion();
     window.removeEventListener('resize', handleWindowResize);
     container.removeEventListener('mousemove', handleMouseMove);
     container.removeEventListener('mouseleave', handleMouseLeave);

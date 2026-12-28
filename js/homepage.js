@@ -10,6 +10,7 @@ import {
   hasLoadError,
 } from './data/movies.js';
 import { createMovieCard } from './movie-card.js';
+import { onMediaChange, replaceChildren } from './dom.js';
 import { genreSlug } from './genre-slug.js';
 
 const ROW_LIMIT = 8;
@@ -32,7 +33,7 @@ function placeHeroDetails(stage, overlay, details) {
     }
   };
   place();
-  desktop.addEventListener('change', place);
+  onMediaChange(desktop, place);
 }
 
 /**
@@ -67,9 +68,16 @@ function renderHero(movie) {
   const stage = section.querySelector('.homepage-hero__stage');
   const overlay = section.querySelector('.homepage-hero__overlay');
   const details = section.querySelector('.homepage-hero__details');
-  const fallback = stage?.querySelector('.homepage-hero__fallback');
+  const fallback = stage
+    ? stage.querySelector('.homepage-hero__fallback')
+    : null;
 
-  stage?.querySelector('.homepage-hero__image')?.remove();
+  if (stage) {
+    const heroImage = stage.querySelector('.homepage-hero__image');
+    if (heroImage) {
+      heroImage.remove();
+    }
+  }
   if (fallback) {
     fallback.textContent = title;
   }
@@ -146,7 +154,7 @@ function renderGenreChips(genres) {
     chip.textContent = genre;
     return chip;
   });
-  group.replaceChildren(...chips);
+  replaceChildren(group, ...chips);
   section.hidden = false;
 }
 
@@ -169,7 +177,7 @@ function renderMovieRow(sectionId, rowId, movies) {
   if (cards.length === 0) {
     return;
   }
-  row.replaceChildren(...cards);
+  replaceChildren(row, ...cards);
   section.hidden = false;
 }
 
