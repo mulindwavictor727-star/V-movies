@@ -1,6 +1,6 @@
 /* Homepage logic: renders the catalogue grid from data/movies.json. */
 
-import { getAll, hasLoadError } from './data/movies.js';
+import { getSortedByDateAdded, hasLoadError } from './data/movies.js';
 import { createMovieCard } from './movie-card.js';
 import { renderHomepageSections } from './homepage.js';
 import { replaceChildren } from './dom.js';
@@ -29,7 +29,7 @@ async function init() {
     console.error('Failed to render homepage sections:', error);
   }
 
-  const movies = await getAll();
+  const movies = await getSortedByDateAdded();
   if (hasLoadError()) {
     showStateMessage(message, ERROR_MESSAGE);
     return;

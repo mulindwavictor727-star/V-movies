@@ -92,6 +92,21 @@
   color: var(--color-on-surface-variant);
 }
 
+/* Hourly rotation fade (spec 0013): js/homepage.js toggles the
+   homepage-hero--transitioning class on the section; opacity eases out,
+   the hero repaints, then eases back in. visibility is never transitioned
+   so content stays reachable to screen readers mid fade. The class is
+   never added under prefers-reduced-motion. */
+.homepage-hero__stage,
+.homepage-hero__details {
+  transition: opacity 350ms ease;
+}
+
+.homepage-hero--transitioning .homepage-hero__stage,
+.homepage-hero--transitioning .homepage-hero__details {
+  opacity: 0;
+}
+
 /* Dedicated search section: keep the field from stretching edge to edge */
 #search-section .search-field {
   max-width: 40rem;

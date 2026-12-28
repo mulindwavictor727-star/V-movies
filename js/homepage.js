@@ -3,7 +3,7 @@
  * stays hidden until the catalogue resolves and has content for it. */
 
 import {
-  getFeatured,
+  getFeaturedRotation,
   getGenres,
   getRecentlyAdded,
   getTrending,
@@ -15,15 +15,49 @@ import { genreSlug } from './genre-slug.js';
 
 const ROW_LIMIT = 8;
 const HERO_GENRE_LIMIT = 3;
+const HOUR_MS = 3600000;
+const HERO_FADE_MS = 350;
+/* Evaluated once at page load per spec 0013; the class is never added
+   when the visitor prefers reduced motion. */
+const REDUCED_MOTION = window.matchMedia(
+  '(prefers-reduced-motion: reduce)',
+).matches;
 
 /**
- * Moves the hero details block to match the Stitch layout: inside the stage
- * overlay on desktop, below the stage on mobile.
+ * Computes which rotation pool entry the hero shows at an instant: the
+ * pool index for the current clock hour, wrapping modulo the pool size.
+ * @param {number} nowMs - Milliseconds since epoch.
+ * @param {number} poolSize - Number of movies in the rotation pool.
+ * @returns {number} Pool index in [0, poolSize); 0 when poolSize < 1.
+ */
+export function heroSlotAt(nowMs, poolSize) {
+  if (poolSize < 1) {
+    return 0;
+  }
+  return Math.floor(nowMs / HOUR_MS) % poolSize;
+}
+
+/**
+ * Milliseconds until the next clock hour boundary, the moment the hero
+ * slot may advance.
+ * @param {number} nowMs - Milliseconds since epoch.
+ * @returns {number} Milliseconds until the next hour boundary; 0 exactly on a boundary.
+ */
+export function msUntilNextHour(nowMs) {
+  const remainder = nowMs % HOUR_MS;
+  return remainder === 0 ? 0 : HOUR_MS - remainder;
+}
+
+/**
+ * Subscribes the hero details placement once per page load and returns the
+ * reposition function. Swaps call the returned function so hourly rotation
+ * never accumulates media query listeners.
  * @param {HTMLElement} stage - The hero stage element.
  * @param {HTMLElement} overlay - The overlay content column inside the stage.
  * @param {HTMLElement} details - The description and actions block.
+ * @returns {() => void} Reposition function safe to call on every swap.
  */
-function placeHeroDetails(stage, overlay, details) {
+function watchHeroDetailsPlacement(stage, overlay, details) {
   const desktop = window.matchMedia('(min-width: 768px)');
   const place = () => {
     if (desktop.matches) {
@@ -34,6 +68,7 @@ function placeHeroDetails(stage, overlay, details) {
   };
   place();
   onMediaChange(desktop, place);
+  return place;
 }
 
 /**
@@ -52,10 +87,13 @@ function heroGenresText(movie) {
 }
 
 /**
- * Renders the featured hero into its section.
- * @param {object} movie - The featured movie entry from getFeatured().
+ * Renders one rotation pool movie into the hero, updating every field in
+ * place so keyboard focus and link targets survive the swap.
+ * @param {object} movie - The rotation pool entry for the current slot.
+ * @param {(() => void) | undefined} placeDetails - Reposition function from
+ *   watchHeroDetailsPlacement; swaps reuse it without subscribing again.
  */
-function renderHero(movie) {
+function renderHero(movie, placeDetails) {
   const section = document.getElementById('hero-section');
   if (!section || !movie) {
     return;
@@ -94,8 +132,8 @@ function renderHero(movie) {
     stage.append(img);
   }
 
-  if (stage && overlay && details) {
-    placeHeroDetails(stage, overlay, details);
+  if (stage && overlay && details && placeDetails) {
+    placeDetails();
   }
 
   const year = movie.year ? String(movie.year) : '';
@@ -182,6 +220,73 @@ function renderMovieRow(sectionId, rowId, movies) {
 }
 
 /**
+ * Drives the hourly hero rotation for one resolved pool. Computes the slot
+ * for the current instant, repaints in place when it changes, and keeps at
+ * most one boundary timer active. Visibility, focus, and back forward cache
+ * restores resync the slot so a throttled timer cannot leave a stale movie
+ * on screen; a resync only swaps when the slot actually differs.
+ * @param {object[]} pool - Rotation pool from getFeaturedRotation().
+ * @param {(() => void) | undefined} placeDetails - Reposition function shared by every swap.
+ * @param {number} initialSlot - Slot the hero was just rendered with, so the
+ *   displayed slot always matches what is on screen.
+ */
+function startHeroRotation(pool, placeDetails, initialSlot) {
+  const section = document.getElementById('hero-section');
+  if (!section || pool.length < 2) {
+    return;
+  }
+
+  let displayedSlot = initialSlot;
+  let fadeTimer;
+
+  const swapTo = (slot) => {
+    const movie = pool[slot];
+    if (REDUCED_MOTION) {
+      renderHero(movie, placeDetails);
+      return;
+    }
+    section.classList.add('homepage-hero--transitioning');
+    if (fadeTimer) {
+      clearTimeout(fadeTimer);
+    }
+    fadeTimer = setTimeout(() => {
+      fadeTimer = undefined;
+      renderHero(movie, placeDetails);
+      section.classList.remove('homepage-hero--transitioning');
+    }, HERO_FADE_MS);
+  };
+
+  const resync = () => {
+    const slot = heroSlotAt(Date.now(), pool.length);
+    if (slot === displayedSlot) {
+      return;
+    }
+    displayedSlot = slot;
+    swapTo(slot);
+  };
+
+  const scheduleSwap = () => {
+    setTimeout(() => {
+      resync();
+      scheduleSwap();
+    }, msUntilNextHour(Date.now()));
+  };
+
+  scheduleSwap();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      resync();
+    }
+  });
+  window.addEventListener('focus', resync);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      resync();
+    }
+  });
+}
+
+/**
  * Fetches the catalogue accessors and reveals every homepage section that
  * has content. On a catalogue load failure every section stays hidden and
  * the grid's own error message is the only output.
@@ -191,8 +296,8 @@ export async function renderHomepageSections() {
     return;
   }
 
-  const [featured, genres, trending, recentlyAdded] = await Promise.all([
-    getFeatured(),
+  const [pool, genres, trending, recentlyAdded] = await Promise.all([
+    getFeaturedRotation(),
     getGenres(),
     getTrending(),
     getRecentlyAdded(ROW_LIMIT),
@@ -201,7 +306,25 @@ export async function renderHomepageSections() {
   if (hasLoadError()) {
     return;
   }
-  renderHero(featured);
+
+  const section = document.getElementById('hero-section');
+  const stage = section ? section.querySelector('.homepage-hero__stage') : null;
+  const overlay = section
+    ? section.querySelector('.homepage-hero__overlay')
+    : null;
+  const details = section
+    ? section.querySelector('.homepage-hero__details')
+    : null;
+  const placeDetails =
+    stage && overlay && details
+      ? watchHeroDetailsPlacement(stage, overlay, details)
+      : undefined;
+
+  if (pool.length > 0) {
+    const slot = heroSlotAt(Date.now(), pool.length);
+    renderHero(pool[slot], placeDetails);
+    startHeroRotation(pool, placeDetails, slot);
+  }
   renderGenreChips(genres);
   renderMovieRow(
     'trending-section',
