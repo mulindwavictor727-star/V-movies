@@ -88,14 +88,13 @@ export async function getTrending() {
 }
 
 /**
- * Lists movies sorted by `dateAdded` descending. Entries with a missing or
- * unparseable date sort after all valid dates, preserving file order among
- * themselves and among equal dates.
- * @param {number} [limit=8] Maximum number of entries to return.
- * @returns {Promise<object[]>} Recently added movies, newest first.
+ * Sorts catalogue entries by `dateAdded` descending. Entries with a missing
+ * or unparseable date sort after all valid dates, preserving file order
+ * among themselves and among equal dates.
+ * @param {object[]} movies - Catalogue entries in file order.
+ * @returns {object[]} New array, newest first.
  */
-export async function getRecentlyAdded(limit = 8) {
-  const movies = await load();
+function sortByDateAdded(movies) {
   return movies
     .map((movie, index) => ({ movie, index, time: parseDateAdded(movie) }))
     .sort((a, b) => {
@@ -110,8 +109,45 @@ export async function getRecentlyAdded(limit = 8) {
       }
       return b.time - a.time || a.index - b.index;
     })
-    .slice(0, limit)
     .map((entry) => entry.movie);
+}
+
+/**
+ * Lists every catalogue entry sorted by `dateAdded` descending, the shared
+ * "newest first" ordering used by the hero fallback, Recently Added, and the
+ * homepage catalogue grid.
+ * @returns {Promise<object[]>} All entries, newest first.
+ */
+export async function getSortedByDateAdded() {
+  return sortByDateAdded(await load());
+}
+
+/**
+ * Lists movies sorted by `dateAdded` descending. Entries with a missing or
+ * unparseable date sort after all valid dates, preserving file order among
+ * themselves and among equal dates.
+ * @param {number} [limit=8] Maximum number of entries to return.
+ * @returns {Promise<object[]>} Recently added movies, newest first.
+ */
+export async function getRecentlyAdded(limit = 8) {
+  return (await getSortedByDateAdded()).slice(0, limit);
+}
+
+const ROTATION_FALLBACK_LIMIT = 8;
+
+/**
+ * Lists the hero rotation pool: every entry flagged `featured: true` in
+ * file order. When nothing is flagged, falls back to up to 8 entries by the
+ * shared newest first ordering so the hero still rotates.
+ * @returns {Promise<object[]>} Rotation pool entries; empty when the catalogue is empty.
+ */
+export async function getFeaturedRotation() {
+  const movies = await load();
+  const flagged = movies.filter((movie) => movie && movie.featured === true);
+  if (flagged.length > 0) {
+    return flagged;
+  }
+  return sortByDateAdded(movies).slice(0, ROTATION_FALLBACK_LIMIT);
 }
 
 /**
