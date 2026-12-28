@@ -553,5 +553,50 @@
     "featured": false,
     "trending": false,
     "dateAdded": "2026-12-26"
+  },
+  {
+    "slug": "first-kill",
+    "title": "First Kill",
+    "originalTitle": "First Kill",
+    "description": "A Wall Street broker takes his family hunting in his Ohio hometown to mend their bond, but the trip turns deadly when they witness a botched bank heist and his son is kidnapped. To get the boy back, Will is forced to help the criminals recover the stolen money while evading the local police chief who suspects him.",
+    "genres": ["Action", "Thriller"],
+    "language": "Luganda",
+    "translation": "Translated",
+    "year": 2017,
+    "youtubeId": "CphGO7yrlKA",
+    "poster": "assets/images/posters/first-kill.jpg",
+    "featured": false,
+    "trending": false,
+    "dateAdded": "2026-12-28"
+  },
+  {
+    "slug": "in-the-land-of-saints-and-sinners",
+    "title": "In the Land of Saints and Sinners",
+    "originalTitle": "In the Land of Saints and Sinners",
+    "description": "During the Troubles, retired hitman Finbar Murphy lives quietly in the coastal village of Glencolmcille. When IRA bomber Doireann and her cell arrive seeking refuge, his buried past is dragged back into the open.",
+    "genres": ["Action", "Thriller"],
+    "language": "Luganda",
+    "translation": "Translated",
+    "year": 2023,
+    "youtubeId": "0eJ5m6Xx9k4",
+    "poster": "assets/images/posters/in-the-land-of-saints-and-sinners.jpg",
+    "featured": false,
+    "trending": false,
+    "dateAdded": "2026-12-28"
+  },
+  {
+    "slug": "escobank",
+    "title": "Escobank",
+    "originalTitle": "Escobank",
+    "description": "Criminals desperate for cash follow Miami crime boss Avi Haddad to Colombia in search of Escobar's buried fortune near Villa de los Herederos. His lawyer, Sandy Ross, joins after a murder forces her hand, carrying secrets that could endanger them all.",
+    "genres": ["Action", "Adventure", "Thriller"],
+    "language": "Luganda",
+    "translation": "Translated",
+    "year": 2025,
+    "youtubeId": "Z86PmjpjWGI",
+    "poster": "assets/images/posters/escobank.jpg",
+    "featured": false,
+    "trending": false,
+    "dateAdded": "2026-12-28"
   }
 ]
